@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>O2-Zone: sample site concept for Coach Omar</title>
+<link rel="icon" href="img/logo.png">
 <meta name="description" content="A sample site concept for O2-Zone, built by Vikas Erraballi. Not the live O2-Zone site.">
 <style>
 @font-face {
@@ -15,14 +16,14 @@
   font-display: swap;
 }
 :root {
-  --chalk: #F2F4F1;
+  --chalk: #F3F3F0;
   --paper: #FFFFFF;
-  --cobalt: #1B3FD8;
-  --navy: #0E1B4D;
-  --track: #FF5A36;
-  --leaf: #2F6B4F;
-  --sand: #EADFC8;
-  --line: #C9D0E6;
+  --cobalt: #000000;
+  --navy: #000000;
+  --track: #17E800;
+  --leaf: #000000;
+  --sand: #F3F3F0;
+  --line: #D6D6D2;
   --wide: 125%;
   --tight: 78%;
 }
@@ -48,7 +49,7 @@ h3 { font-size: 21px; font-weight: 700; line-height: 1.2; }
 .small { font-size: 14px; }
 sub.two { font-size: 0.55em; vertical-align: baseline; position: relative; top: 0.18em; }
 
-:focus-visible { outline: 3px solid var(--track); outline-offset: 3px; }
+:focus-visible { outline: 3px solid #000; outline-offset: 2px; box-shadow: 0 0 0 7px var(--track); }
 
 /* buttons */
 .btn {
@@ -57,23 +58,24 @@ sub.two { font-size: 0.55em; vertical-align: baseline; position: relative; top: 
   padding: 15px 22px; border-radius: 4px;
   background: var(--track); color: var(--navy);
 }
-.btn:hover { background: #ff7252; }
+.btn:hover { background: #6BF45A; }
 .btn.quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
 .btn.quiet:hover { background: rgba(255,255,255,.12); }
 .btn.dark { background: var(--navy); color: #fff; }
-.btn.dark:hover { background: #1a2a6b; }
+.btn.dark:hover { background: #2B2B2B; }
 
 /* concept banner */
 .concept {
-  background: var(--navy); color: #fff; font-size: 14px; padding: 9px 0;
+  background: #fff; color: #000; font-size: 14px; padding: 9px 0;
 }
 .concept .wrap { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: space-between; }
-.concept a { color: #fff; }
+.concept a { color: #000; font-weight: 700; }
 
 /* nav */
 .top { background: var(--cobalt); color: #fff; }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
-.mark { font-stretch: var(--wide); font-weight: 900; font-size: 24px; text-decoration: none; letter-spacing: -0.02em; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.mark { display: block; }
+.mark img { height: 58px; width: auto; }
 .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
 .nav ul a { text-decoration: none; font-weight: 600; }
 .nav ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -85,18 +87,18 @@ sub.two { font-size: 0.55em; vertical-align: baseline; position: relative; top: 
 .hero h1 { font-size: clamp(44px, 7.3vw, 84px); font-weight: 900; }
 .hero h1 span { display: block; }
 .hero h1 .then { color: transparent; -webkit-text-stroke: 2px #fff; }
-.hero .lede { margin-top: 26px; color: #E4E9FF; }
+.hero .lede { margin-top: 26px; color: #E8E8E8; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .test { margin-top: 44px; position: relative; }
 .test svg { width: 100%; height: auto; }
 .test .cap {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px;
-  font-size: 14px; color: #C9D3FF; padding: 10px 0 16px;
+  font-size: 14px; color: #B9B9B9; padding: 10px 0 16px;
 }
 .trace { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plateau { stroke: var(--track); stroke-width: 2; stroke-dasharray: 6 7; }
 .gridline { stroke: rgba(255,255,255,.18); stroke-width: 1; }
-.tick { fill: #C9D3FF; font-size: 13px; font-family: inherit; }
+.tick { fill: #B9B9B9; font-size: 13px; font-family: inherit; }
 .peak-label { fill: #fff; font-weight: 800; font-stretch: var(--wide); font-size: 26px; }
 .peak-dot { fill: var(--track); }
 @media (prefers-reduced-motion: no-preference) {
@@ -107,16 +109,22 @@ sub.two { font-size: 0.55em; vertical-align: baseline; position: relative; top: 
 @keyframes show { to { opacity: 1; } }
 
 /* proof */
-.proof { background: var(--navy); color: #fff; }
-.proof dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-.proof div { padding: 24px 20px 24px 0; }
-.proof div + div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); }
+.proof { background: var(--navy); color: #fff; border-top: 1px solid #2c2c2c; padding: clamp(40px, 6vw, 72px) 0; }
+.proof .grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.proof .shot { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 6px; }
+.proof h2 { font-size: clamp(28px, 4.4vw, 44px); }
+.proof .lede { color: #E8E8E8; margin-top: 14px; }
+.proof dl { margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.2); }
+.proof dt { color: var(--track); }
+@media (max-width: 700px) { .proof .grid { grid-template-columns: 1fr; } .proof .shot { max-width: 260px; } }
+.proof dl div { padding: 24px 20px 24px 0; }
+.proof dl div + div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); }
 .proof dt { font-stretch: var(--wide); font-weight: 900; font-size: clamp(30px, 5vw, 50px); line-height: 1; }
-.proof dd { margin: 8px 0 0; color: #C9D3FF; font-size: 15px; }
+.proof dd { margin: 8px 0 0; color: #B9B9B9; font-size: 15px; }
 @media (max-width: 640px) {
   .proof dl { grid-template-columns: 1fr; }
-  .proof div { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; }
-  .proof div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .proof dl div { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; }
+  .proof dl div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
   .proof dt { min-width: 2.6em; }
   .proof dd { margin: 0; }
 }
@@ -144,7 +152,7 @@ section { padding: clamp(56px, 9vw, 104px) 0; }
 .panel li b { display: block; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .chips span { border: 1.5px solid var(--cobalt); color: var(--cobalt); border-radius: 100px; padding: 5px 13px; font-weight: 600; font-size: 15px; }
-.book { background: #E7ECFF; padding: clamp(22px, 4vw, 40px); border-left: 2px solid var(--navy); }
+.book { background: #EDEDEA; padding: clamp(22px, 4vw, 40px); border-left: 2px solid var(--navy); }
 .book h4 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
 .book p { font-size: 15px; }
 .days, .times { display: grid; gap: 8px; margin-top: 14px; }
@@ -155,7 +163,7 @@ section { padding: clamp(56px, 9vw, 104px) 0; }
   background: var(--paper); color: var(--navy); border: 1.5px solid var(--navy); border-radius: 4px;
 }
 .pick small { display: block; font-weight: 400; font-size: 12px; }
-.pick[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.pick[aria-pressed="true"] { background: var(--track); color: #000; }
 .book .btn { width: 100%; margin-top: 16px; text-align: center; }
 label { display: block; font-weight: 600; font-size: 15px; margin-top: 12px; }
 input, select {
@@ -176,13 +184,13 @@ input, select {
 .measures { margin: 0; padding: 0; list-style: none; }
 .measures li { padding: 18px 0; border-top: 2px solid var(--navy); display: grid; grid-template-columns: 5.2em 1fr; gap: 14px; }
 .measures li:last-child { border-bottom: 2px solid var(--navy); }
-.measures .unit { font-stretch: var(--wide); font-weight: 900; font-size: 22px; color: var(--cobalt); line-height: 1.2; }
+.measures .unit { font-stretch: var(--wide); font-weight: 900; font-size: 20px; line-height: 1.2; background: var(--track); padding: 4px 8px; align-self: start; justify-self: start; }
 .report { background: var(--chalk); border: 2px solid var(--navy); border-radius: 6px; padding: 24px; }
 .report header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .report header b { font-stretch: var(--wide); font-weight: 800; font-size: 18px; }
 .bar { display: grid; grid-template-columns: 8.2em 1fr 2.4em; align-items: center; gap: 10px; margin-top: 14px; font-size: 15px; }
-.bar i { display: block; height: 14px; background: #DCE2F5; border-radius: 2px; position: relative; overflow: hidden; }
-.bar i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--now); background: var(--cobalt); }
+.bar i { display: block; height: 14px; background: #DDDDD8; border-radius: 2px; position: relative; overflow: hidden; }
+.bar i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--now); background: var(--track); }
 .bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--then); background: var(--navy); }
 .bar b { text-align: right; font-stretch: var(--wide); }
 .report .key { margin-top: 18px; font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
@@ -192,38 +200,46 @@ input, select {
 @media (max-width: 820px) { .assess .grid { grid-template-columns: 1fr; } }
 
 /* wellness */
-.well { background: var(--sand); color: #23372C; }
+.well { background: var(--sand); color: #111; }
 .well h2 { color: var(--leaf); }
 .shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.tin { background: #F7F1E2; border: 2px solid var(--leaf); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; min-height: 250px; }
-.tin .lid { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--leaf); display: grid; place-items: center; margin-bottom: 18px; }
+.tin { background: #fff; border: 2px solid var(--leaf); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; min-height: 250px; }
+.tin .lid { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--leaf); background: var(--track); display: grid; place-items: center; margin-bottom: 18px; }
 .tin .lid svg { width: 36px; height: 36px; stroke: var(--leaf); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tin p { font-size: 15px; margin-top: 8px; flex: 1; }
 .tin .btn { background: var(--leaf); color: #fff; margin-top: 16px; text-align: center; padding: 12px; }
-.tin .btn:hover { background: #3b8263; }
+.tin .btn:hover { background: #2B2B2B; }
 .coach { margin-top: 22px; padding-top: 22px; border-top: 2px solid var(--leaf); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
 .coach p { max-width: 34em; }
 @media (max-width: 820px) { .shelf { grid-template-columns: 1fr; } .tin { min-height: 0; } }
 
 /* podcast */
 .pod { background: var(--navy); color: #fff; }
-.pod .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-.pod .lede { color: #C9D3FF; margin-top: 14px; }
+.pod .grid { display: grid; grid-template-columns: 300px 1fr 1fr; gap: clamp(24px, 4vw, 52px); align-items: center; }
+.pod .shot { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 6px; }
+.pod .lede { color: #B9B9B9; margin-top: 14px; }
 .eps { margin: 0; padding: 0; list-style: none; counter-reset: ep; }
 .eps li { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.22); }
 .eps li:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
-.play { width: 52px; height: 52px; border-radius: 50%; background: var(--cobalt); display: grid; place-items: center; }
-.play svg { width: 18px; height: 18px; fill: #fff; margin-left: 3px; }
-.eps span { color: #C9D3FF; font-size: 14px; }
+.play { width: 52px; height: 52px; border-radius: 50%; background: var(--track); display: grid; place-items: center; }
+.play svg { width: 18px; height: 18px; fill: #000; margin-left: 3px; }
+.eps span { color: #B9B9B9; font-size: 14px; }
 .notify { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
 .notify input { flex: 1 1 220px; margin: 0; border-color: #fff; }
-@media (max-width: 820px) { .pod .grid { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .pod .grid { grid-template-columns: 1fr 1fr; } .pod .shot { grid-row: span 2; } }
+@media (max-width: 700px) { .pod .grid { grid-template-columns: 1fr; } .pod .shot { grid-row: auto; max-width: 260px; } }
 
 /* feed */
 .feed { background: var(--chalk); }
 .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .reel { aspect-ratio: 9 / 14; border-radius: 10px; position: relative; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; background: var(--bg); }
 .reel::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px); }
+.reel.photo { background-size: cover; background-position: center; }
+.reel.photo::before { background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0) 60%); }
+.reel.bright { color: #000; }
+.reel.bright::before { background: repeating-linear-gradient(135deg, rgba(0,0,0,.06) 0 12px, transparent 12px 24px); }
+.reel.bright .day { background: #000; color: #fff; }
+.reel.bright .sub { background: #000; color: #fff; }
 .reel > * { position: relative; }
 .reel .day { font-weight: 700; font-size: 14px; background: rgba(0,0,0,.28); align-self: flex-start; padding: 4px 10px; border-radius: 100px; }
 .reel .over { font-stretch: var(--wide); font-weight: 900; font-size: clamp(20px, 2.3vw, 27px); line-height: 1.05; }
@@ -232,11 +248,11 @@ input, select {
 @media (max-width: 820px) { .reels { grid-template-columns: repeat(2, 1fr); } }
 
 /* visit */
-.visit { background: var(--cobalt); color: #fff; padding: clamp(48px, 7vw, 80px) 0; }
-.visit .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: end; }
-.visit address { font-style: normal; font-size: 19px; margin-top: 16px; color: #E4E9FF; }
-.visit .cta { display: flex; justify-content: flex-end; }
-@media (max-width: 820px) { .visit .grid { grid-template-columns: 1fr; } .visit .cta { justify-content: flex-start; } }
+.visit { background: var(--track); color: #000; padding: clamp(48px, 7vw, 80px) 0; }
+.visit .grid { display: grid; grid-template-columns: 340px 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.visit .shot { width: 100%; height: auto; border-radius: 6px; border: 2px solid #000; }
+.visit address { font-style: normal; font-size: 19px; margin: 16px 0 24px; }
+@media (max-width: 700px) { .visit .grid { grid-template-columns: 1fr; } }
 
 /* notes for Omar */
 .notes { background: #FFFDF4; border-top: 6px solid var(--navy); }
@@ -251,7 +267,7 @@ input, select {
 .plain li { margin-top: 7px; }
 .sign { margin-top: 34px; font-weight: 700; }
 
-footer { background: var(--navy); color: #C9D3FF; font-size: 14px; padding: 22px 0; }
+footer { background: var(--navy); color: #B9B9B9; font-size: 14px; padding: 22px 0; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 footer a { color: #fff; }
 </style>
@@ -267,12 +283,12 @@ footer a { color: #fff; }
 
 <header class="top">
   <div class="wrap nav">
-    <a class="mark" href="#top" aria-label="O2-Zone home">O<sub class="two">2</sub>-Zone</a>
+    <a class="mark" href="#top"><img src="img/logo.png" alt="O2-Zone Performance Training" width="596" height="382"></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#train">Train</a></li>
         <li><a href="#assessment">Assessment</a></li>
-        <li><a href="#wellness">Teas and herbs</a></li>
+        <li><a href="#wellness">Wellness</a></li>
         <li><a href="#podcast">Podcast</a></li>
       </ul>
     </nav>
@@ -284,7 +300,7 @@ footer a { color: #fff; }
 <div class="hero">
   <div class="wrap">
     <h1><span>Know your numbers.</span><span class="then">Then train them.</span></h1>
-    <p class="lede">Strength, speed and conditioning in Jersey City, built from a tested assessment of how you move and breathe. For adults, young athletes and whole teams.</p>
+    <p class="lede">A private training facility in Jersey City. Personal training, sports performance and team training, each built from a tested assessment of how you move and breathe.</p>
     <div class="cta">
       <a class="btn" href="#train">Book a free assessment</a>
       <a class="btn quiet" href="#assessment">See what gets tested</a>
@@ -297,12 +313,17 @@ footer a { color: #fff; }
 </div>
 
 <div class="proof">
-  <div class="wrap">
-    <dl>
-      <div><dt>5.0</dt><dd>on Google, across about 55 ratings</dd></div>
-      <div><dt>20+</dt><dd>years coaching athletes</dd></div>
-      <div><dt>16</dt><dd>championships</dd></div>
-    </dl>
+  <div class="wrap grid">
+    <img class="shot" src="img/coach_bench.jpg" alt="Coach Omar seated on a bench in the O2-Zone gym" width="428" height="766">
+    <div>
+      <h2>Coach Omar builds winning programs.</h2>
+      <p class="lede">A former head Division I strength and conditioning coach, now running a private training facility on Ocean Avenue for athletes and adults who want that standard.</p>
+      <dl>
+        <div><dt>5.0</dt><dd>on Google, across about 55 ratings</dd></div>
+        <div><dt>20+</dt><dd>years coaching athletes</dd></div>
+        <div><dt>16</dt><dd>championships</dd></div>
+      </dl>
+    </div>
   </div>
 </div>
 
@@ -421,7 +442,7 @@ footer a { color: #fff; }
         <div class="bar"><span>Core strength</span><i style="--then:30%;--now:60%"></i><b>6</b></div>
         <div class="bar"><span>Left-right balance</span><i style="--then:60%;--now:90%"></i><b>9</b></div>
         <div class="bar"><span>Conditioning</span><i style="--then:50%;--now:80%"></i><b>8</b></div>
-        <div class="key"><span style="--k:#0E1B4D">First test</span><span style="--k:#1B3FD8">Week 12</span></div>
+        <div class="key"><span style="--k:#000">First test</span><span style="--k:#17E800">Week 12</span></div>
       </div>
       <div class="challenge">
         <div><b>5-week challenge</b><br>Five weeks, tested at the start and the end.</div>
@@ -435,7 +456,7 @@ footer a { color: #fff; }
   <div class="wrap">
     <div class="head">
       <h2>Teas and herbs, blended by Coach Omar.</h2>
-      <p class="lede">The same care that goes into a training plan goes into what is in the cup. Order online and pick up at the gym, or have it shipped.</p>
+      <p class="lede">Part of the wellness and detox side of O2-Zone. Order online and pick up at the gym, or have it shipped.</p>
     </div>
     <div class="shelf">
       <div class="tin">
@@ -467,13 +488,14 @@ footer a { color: #fff; }
 
 <section class="pod" id="podcast">
   <div class="wrap grid">
+    <img class="shot" src="img/coach_portrait.jpg" alt="Coach Omar in an O2-Zone polo, thinking" width="428" height="766">
     <div>
       <h2>The podcast is coming.</h2>
       <p class="lede">Coach Omar, in conversation. Name and first episodes to be announced.</p>
       <form class="notify" data-demo="You would get one email when the first episode is out. This preview saves nothing.">
         <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="off">
         <button class="btn" type="submit">Tell me when it starts</button>
-        <p class="done" hidden role="status" style="flex-basis:100%;background:#1B3FD8"></p>
+        <p class="done" hidden role="status" style="flex-basis:100%;background:#222"></p>
       </form>
     </div>
     <ul class="eps">
@@ -491,13 +513,13 @@ footer a { color: #fff; }
       <p class="lede">New clips from the gym floor, several times a week. The same clips show up here and on Instagram.</p>
     </div>
     <div class="reels">
-      <div class="reel" style="--bg:#1B3FD8"><span class="day">Monday</span><div><div class="over">Drill of the week</div><div class="sub">Single-leg hops, 3 sets</div></div></div>
-      <div class="reel" style="--bg:#0E1B4D"><span class="day">Wednesday</span><div><div class="over">Athlete spotlight</div><div class="sub">Week 1 to week 12</div></div></div>
-      <div class="reel" style="--bg:#2F6B4F"><span class="day">Friday</span><div><div class="over">From the tea shelf</div><div class="sub">What is in this blend</div></div></div>
-      <div class="reel" style="--bg:#C8401F"><span class="day">Sunday</span><div><div class="over">Podcast clip</div><div class="sub">60 seconds from the episode</div></div></div>
+      <div class="reel photo" style="background-image:url(img/blur.jpg)"><span class="day">Monday</span><div><div class="over">Drill of the week</div><div class="sub">Single-leg hops, 3 sets</div></div></div>
+      <div class="reel photo" style="background-image:url(img/coach_gym.jpg)"><span class="day">Wednesday</span><div><div class="over">Coach's corner</div><div class="sub">One idea, 45 seconds</div></div></div>
+      <div class="reel" style="--bg:#151515"><span class="day">Friday</span><div><div class="over">From the tea shelf</div><div class="sub">What is in this blend</div></div></div>
+      <div class="reel bright" style="--bg:#17E800"><span class="day">Sunday</span><div><div class="over">Podcast clip</div><div class="sub">60 seconds from the episode</div></div></div>
     </div>
     <div class="foot">
-      <p>These four tiles stand in for real clips. See the notes below for how they would get made.</p>
+      <p>These tiles stand in for real clips. Follow <a href="https://www.instagram.com/o2zoneperformance/">@o2zoneperformance</a> on Instagram.</p>
       <a class="btn dark" href="#notes">How the posting runs</a>
     </div>
   </div>
@@ -505,11 +527,12 @@ footer a { color: #fff; }
 
 <div class="visit">
   <div class="wrap grid">
+    <img class="shot" src="img/gym_rack.jpg" alt="The O2-Zone gym floor: a power rack under the O2-Zone wall sign" width="442" height="552">
     <div>
       <h2>Come get tested.</h2>
-      <address>O2-Zone Sports Performance Lab<br>719-721 Ocean Avenue, Jersey City, New Jersey</address>
+      <address>O2-Zone Performance Training<br>719-721 Ocean Avenue, Jersey City, New Jersey</address>
+      <a class="btn dark" href="#train">Book a free assessment</a>
     </div>
-    <div class="cta"><a class="btn" href="#train">Book a free assessment</a></div>
   </div>
 </div>
 </main>
@@ -526,13 +549,13 @@ footer a { color: #fff; }
       <ol class="steps">
         <li><div><b>Film one session on your phone.</b> No script. One drill, one athlete or one thing you are brewing.</div></li>
         <li><div><b>AI cuts it into short clips.</b> It trims the dead time, adds captions and puts the text on screen, in your colors.</div></li>
-        <li><div><b>You approve from your phone.</b> You see each clip and its caption before anything goes out. Change a word or skip one.</div></li>
+        <li><div><b>You approve from your phone.</b> You see each clip and its caption before anything goes out. Change a word or skip one. Each person on camera says yes once, a parent for a young athlete, and only their clips get used.</div></li>
         <li><div><b>The clips post on a schedule.</b> Three or four a week to Instagram, and the same clips fill the section above on your site.</div></li>
       </ol>
 
       <h3>What is a stand-in on this page</h3>
       <ul class="plain">
-        <li>Every photo and clip. The real site uses your gym, your athletes and your logo.</li>
+        <li>The logo and the photos are from your Instagram page. Tell me which ones to swap. The four clip tiles are stand-ins.</li>
         <li>The sports list, the tea names, and the podcast name and episodes.</li>
         <li>The dates and times in the booking box, and the scores in the sample report.</li>
         <li>The three numbers under the headline. I took them from your public pages. Confirm each one before it goes live.</li>
@@ -542,7 +565,7 @@ footer a { color: #fff; }
       <h3>What I would need from you</h3>
       <ul class="plain">
         <li>An hour to walk through your programs, your prices and who you most want to reach.</li>
-        <li>Your logo, and any photos and video you already have.</li>
+        <li>The original logo file, and any photos and video you want used.</li>
         <li>What you use to book and take payment today.</li>
       </ul>
       <p class="sign">Vikas<br><a href="mailto:vikas@erraballi.org">vikas@erraballi.org</a></p>
