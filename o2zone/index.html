@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>O2-Zone: sample site concept for Coach Omar</title>
+<meta name="description" content="A sample site concept for O2-Zone, built by Vikas Erraballi. Not the live O2-Zone site.">
+<style>
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --chalk: #F2F4F1;
+  --paper: #FFFFFF;
+  --cobalt: #1B3FD8;
+  --navy: #0E1B4D;
+  --track: #FF5A36;
+  --leaf: #2F6B4F;
+  --sand: #EADFC8;
+  --line: #C9D0E6;
+  --wide: 125%;
+  --tight: 78%;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--navy);
+  background: var(--chalk);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-stretch: var(--wide); font-weight: 800; line-height: 1.02; letter-spacing: -0.01em; }
+h2 { font-size: clamp(30px, 5.2vw, 52px); }
+h3 { font-size: 21px; font-weight: 700; line-height: 1.2; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.lede { font-size: clamp(18px, 2.1vw, 21px); max-width: 34em; }
+.small { font-size: 14px; }
+sub.two { font-size: 0.55em; vertical-align: baseline; position: relative; top: 0.18em; }
+
+:focus-visible { outline: 3px solid var(--track); outline-offset: 3px; }
+
+/* buttons */
+.btn {
+  display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+  font: inherit; font-weight: 700; font-stretch: 105%;
+  padding: 15px 22px; border-radius: 4px;
+  background: var(--track); color: var(--navy);
+}
+.btn:hover { background: #ff7252; }
+.btn.quiet { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.btn.quiet:hover { background: rgba(255,255,255,.12); }
+.btn.dark { background: var(--navy); color: #fff; }
+.btn.dark:hover { background: #1a2a6b; }
+
+/* concept banner */
+.concept {
+  background: var(--navy); color: #fff; font-size: 14px; padding: 9px 0;
+}
+.concept .wrap { display: flex; gap: 8px 18px; flex-wrap: wrap; justify-content: space-between; }
+.concept a { color: #fff; }
+
+/* nav */
+.top { background: var(--cobalt); color: #fff; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.mark { font-stretch: var(--wide); font-weight: 900; font-size: 24px; text-decoration: none; letter-spacing: -0.02em; }
+.nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-weight: 600; }
+.nav ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.nav .btn { padding: 11px 16px; font-size: 15px; }
+@media (max-width: 820px) { .nav ul { display: none; } }
+
+/* hero */
+.hero { background: var(--cobalt); color: #fff; padding: 34px 0 0; overflow: hidden; }
+.hero h1 { font-size: clamp(44px, 7.3vw, 84px); font-weight: 900; }
+.hero h1 span { display: block; }
+.hero h1 .then { color: transparent; -webkit-text-stroke: 2px #fff; }
+.hero .lede { margin-top: 26px; color: #E4E9FF; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.test { margin-top: 44px; position: relative; }
+.test svg { width: 100%; height: auto; }
+.test .cap {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px;
+  font-size: 14px; color: #C9D3FF; padding: 10px 0 16px;
+}
+.trace { fill: none; stroke: #fff; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plateau { stroke: var(--track); stroke-width: 2; stroke-dasharray: 6 7; }
+.gridline { stroke: rgba(255,255,255,.18); stroke-width: 1; }
+.tick { fill: #C9D3FF; font-size: 13px; font-family: inherit; }
+.peak-label { fill: #fff; font-weight: 800; font-stretch: var(--wide); font-size: 26px; }
+.peak-dot { fill: var(--track); }
+@media (prefers-reduced-motion: no-preference) {
+  .trace { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 3.2s cubic-bezier(.3,.1,.2,1) .3s forwards; }
+  .peak { opacity: 0; animation: show .5s ease 3.3s forwards; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes show { to { opacity: 1; } }
+
+/* proof */
+.proof { background: var(--navy); color: #fff; }
+.proof dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.proof div { padding: 24px 20px 24px 0; }
+.proof div + div { padding-left: 24px; border-left: 1px solid rgba(255,255,255,.2); }
+.proof dt { font-stretch: var(--wide); font-weight: 900; font-size: clamp(30px, 5vw, 50px); line-height: 1; }
+.proof dd { margin: 8px 0 0; color: #C9D3FF; font-size: 15px; }
+@media (max-width: 640px) {
+  .proof dl { grid-template-columns: 1fr; }
+  .proof div { display: flex; align-items: baseline; gap: 14px; padding: 16px 0; }
+  .proof div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.2); }
+  .proof dt { min-width: 2.6em; }
+  .proof dd { margin: 0; }
+}
+
+section { padding: clamp(56px, 9vw, 104px) 0; }
+.head { max-width: 46em; margin-bottom: 34px; }
+.head p { margin-top: 14px; }
+
+/* who is training */
+.who { background: var(--chalk); }
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 2px solid var(--navy); border-radius: 6px; overflow: hidden; }
+.tabs button {
+  font: inherit; font-weight: 800; font-stretch: var(--wide); font-size: clamp(15px, 2.4vw, 22px);
+  padding: 18px 10px; border: 0; background: var(--paper); color: var(--navy); cursor: pointer;
+}
+.tabs button + button { border-left: 2px solid var(--navy); }
+.tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
+.panel { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; background: var(--paper); border: 2px solid var(--navy); border-top: 0; border-radius: 0 0 6px 6px; margin-top: -4px; }
+.panel[hidden] { display: none; }
+.panel .about { padding: clamp(22px, 4vw, 44px); }
+.panel .about h3 { font-size: clamp(24px, 3.4vw, 34px); font-stretch: var(--wide); font-weight: 800; line-height: 1.08; }
+.panel .about p { margin-top: 14px; max-width: 30em; }
+.panel ul { margin: 20px 0 0; padding: 0; list-style: none; }
+.panel li { padding: 12px 0; border-top: 1px solid var(--line); }
+.panel li b { display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chips span { border: 1.5px solid var(--cobalt); color: var(--cobalt); border-radius: 100px; padding: 5px 13px; font-weight: 600; font-size: 15px; }
+.book { background: #E7ECFF; padding: clamp(22px, 4vw, 40px); border-left: 2px solid var(--navy); }
+.book h4 { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+.book p { font-size: 15px; }
+.days, .times { display: grid; gap: 8px; margin-top: 14px; }
+.days { grid-template-columns: repeat(5, 1fr); }
+.times { grid-template-columns: repeat(3, 1fr); }
+.pick {
+  font: inherit; font-weight: 600; font-size: 15px; padding: 10px 4px; cursor: pointer;
+  background: var(--paper); color: var(--navy); border: 1.5px solid var(--navy); border-radius: 4px;
+}
+.pick small { display: block; font-weight: 400; font-size: 12px; }
+.pick[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.book .btn { width: 100%; margin-top: 16px; text-align: center; }
+label { display: block; font-weight: 600; font-size: 15px; margin-top: 12px; }
+input, select {
+  width: 100%; margin-top: 5px; font: inherit; font-size: 16px; padding: 11px 12px;
+  border: 1.5px solid var(--navy); border-radius: 4px; background: var(--paper); color: var(--navy);
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.done { margin-top: 14px; padding: 12px 14px; background: var(--navy); color: #fff; border-radius: 4px; font-size: 15px; }
+.done[hidden] { display: none; }
+@media (max-width: 820px) {
+  .panel { grid-template-columns: 1fr; }
+  .book { border-left: 0; border-top: 2px solid var(--navy); }
+}
+
+/* assessment */
+.assess { background: var(--paper); }
+.assess .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.measures { margin: 0; padding: 0; list-style: none; }
+.measures li { padding: 18px 0; border-top: 2px solid var(--navy); display: grid; grid-template-columns: 5.2em 1fr; gap: 14px; }
+.measures li:last-child { border-bottom: 2px solid var(--navy); }
+.measures .unit { font-stretch: var(--wide); font-weight: 900; font-size: 22px; color: var(--cobalt); line-height: 1.2; }
+.report { background: var(--chalk); border: 2px solid var(--navy); border-radius: 6px; padding: 24px; }
+.report header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.report header b { font-stretch: var(--wide); font-weight: 800; font-size: 18px; }
+.bar { display: grid; grid-template-columns: 8.2em 1fr 2.4em; align-items: center; gap: 10px; margin-top: 14px; font-size: 15px; }
+.bar i { display: block; height: 14px; background: #DCE2F5; border-radius: 2px; position: relative; overflow: hidden; }
+.bar i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--now); background: var(--cobalt); }
+.bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--then); background: var(--navy); }
+.bar b { text-align: right; font-stretch: var(--wide); }
+.report .key { margin-top: 18px; font-size: 13px; display: flex; gap: 16px; flex-wrap: wrap; }
+.report .key span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--k); }
+.challenge { margin-top: 20px; background: var(--track); color: var(--navy); border-radius: 6px; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.challenge b { font-stretch: var(--wide); font-weight: 900; font-size: 22px; }
+@media (max-width: 820px) { .assess .grid { grid-template-columns: 1fr; } }
+
+/* wellness */
+.well { background: var(--sand); color: #23372C; }
+.well h2 { color: var(--leaf); }
+.shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tin { background: #F7F1E2; border: 2px solid var(--leaf); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; min-height: 250px; }
+.tin .lid { width: 74px; height: 74px; border-radius: 50%; border: 2px solid var(--leaf); display: grid; place-items: center; margin-bottom: 18px; }
+.tin .lid svg { width: 36px; height: 36px; stroke: var(--leaf); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tin p { font-size: 15px; margin-top: 8px; flex: 1; }
+.tin .btn { background: var(--leaf); color: #fff; margin-top: 16px; text-align: center; padding: 12px; }
+.tin .btn:hover { background: #3b8263; }
+.coach { margin-top: 22px; padding-top: 22px; border-top: 2px solid var(--leaf); display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: space-between; }
+.coach p { max-width: 34em; }
+@media (max-width: 820px) { .shelf { grid-template-columns: 1fr; } .tin { min-height: 0; } }
+
+/* podcast */
+.pod { background: var(--navy); color: #fff; }
+.pod .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.pod .lede { color: #C9D3FF; margin-top: 14px; }
+.eps { margin: 0; padding: 0; list-style: none; counter-reset: ep; }
+.eps li { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.22); }
+.eps li:last-child { border-bottom: 1px solid rgba(255,255,255,.22); }
+.play { width: 52px; height: 52px; border-radius: 50%; background: var(--cobalt); display: grid; place-items: center; }
+.play svg { width: 18px; height: 18px; fill: #fff; margin-left: 3px; }
+.eps span { color: #C9D3FF; font-size: 14px; }
+.notify { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+.notify input { flex: 1 1 220px; margin: 0; border-color: #fff; }
+@media (max-width: 820px) { .pod .grid { grid-template-columns: 1fr; } }
+
+/* feed */
+.feed { background: var(--chalk); }
+.reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.reel { aspect-ratio: 9 / 14; border-radius: 10px; position: relative; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; background: var(--bg); }
+.reel::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 12px, transparent 12px 24px); }
+.reel > * { position: relative; }
+.reel .day { font-weight: 700; font-size: 14px; background: rgba(0,0,0,.28); align-self: flex-start; padding: 4px 10px; border-radius: 100px; }
+.reel .over { font-stretch: var(--wide); font-weight: 900; font-size: clamp(20px, 2.3vw, 27px); line-height: 1.05; }
+.reel .sub { display: inline-block; font-size: 13px; background: #fff; color: var(--navy); padding: 5px 9px; border-radius: 3px; font-weight: 600; margin-top: 10px; }
+.feed .foot { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+@media (max-width: 820px) { .reels { grid-template-columns: repeat(2, 1fr); } }
+
+/* visit */
+.visit { background: var(--cobalt); color: #fff; padding: clamp(48px, 7vw, 80px) 0; }
+.visit .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: end; }
+.visit address { font-style: normal; font-size: 19px; margin-top: 16px; color: #E4E9FF; }
+.visit .cta { display: flex; justify-content: flex-end; }
+@media (max-width: 820px) { .visit .grid { grid-template-columns: 1fr; } .visit .cta { justify-content: flex-start; } }
+
+/* notes for Omar */
+.notes { background: #FFFDF4; border-top: 6px solid var(--navy); }
+.notes .sheet { max-width: 760px; }
+.notes h2 { font-size: clamp(28px, 4.4vw, 42px); }
+.notes h3 { margin-top: 38px; }
+.notes p { margin-top: 14px; max-width: 38em; }
+.steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid #D9D3BC; }
+.steps li::before { content: counter(s); font-stretch: var(--wide); font-weight: 900; font-size: 26px; color: var(--cobalt); line-height: 1.1; }
+.plain { margin: 14px 0 0; padding-left: 20px; max-width: 38em; }
+.plain li { margin-top: 7px; }
+.sign { margin-top: 34px; font-weight: 700; }
+
+footer { background: var(--navy); color: #C9D3FF; font-size: 14px; padding: 22px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="concept" role="note">
+  <div class="wrap">
+    <span>Sample concept for Coach Omar. This is not the live O2-Zone site, and nothing here books or sells yet.</span>
+    <a href="#notes">Notes from Vikas</a>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="mark" href="#top" aria-label="O2-Zone home">O<sub class="two">2</sub>-Zone</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#train">Train</a></li>
+        <li><a href="#assessment">Assessment</a></li>
+        <li><a href="#wellness">Teas and herbs</a></li>
+        <li><a href="#podcast">Podcast</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#train">Book an assessment</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1><span>Know your numbers.</span><span class="then">Then train them.</span></h1>
+    <p class="lede">Strength, speed and conditioning in Jersey City, built from a tested assessment of how you move and breathe. For adults, young athletes and whole teams.</p>
+    <div class="cta">
+      <a class="btn" href="#train">Book a free assessment</a>
+      <a class="btn quiet" href="#assessment">See what gets tested</a>
+    </div>
+    <div class="test" aria-hidden="true">
+      <svg id="ramp" viewBox="0 0 1120 300" preserveAspectRatio="none"></svg>
+      <div class="cap"><span>Sample ramp test: oxygen use climbs with effort until it levels off. That ceiling is your VO<sub class="two">2</sub> max.</span><span>Effort, minute by minute</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="proof">
+  <div class="wrap">
+    <dl>
+      <div><dt>5.0</dt><dd>on Google, across about 55 ratings</dd></div>
+      <div><dt>20+</dt><dd>years coaching athletes</dd></div>
+      <div><dt>16</dt><dd>championships</dd></div>
+    </dl>
+  </div>
+</div>
+
+<section class="who" id="train">
+  <div class="wrap">
+    <div class="head">
+      <h2>Who is training?</h2>
+      <p class="lede">Pick one. Each has its own plan, its own schedule and its own way to book.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Who is training">
+      <button role="tab" id="tab-me" aria-controls="panel-me" aria-selected="true">Me</button>
+      <button role="tab" id="tab-kid" aria-controls="panel-kid" aria-selected="false" tabindex="-1">My athlete</button>
+      <button role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false" tabindex="-1">My team</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-me" aria-labelledby="tab-me">
+      <div class="about">
+        <h3>Personal training, one coach and your own numbers</h3>
+        <p>You start with a free assessment. Coach Omar scores how you move, how strong you are and how you breathe under effort, then writes the plan from those scores.</p>
+        <ul>
+          <li><b>Private sessions</b>One to one, at the Ocean Avenue gym.</li>
+          <li><b>A plan you can read</b>Your scores, your targets and the date you get re-tested.</li>
+          <li><b>Food that fits the training</b>Nutrition coaching with check-ins, if you want it.</li>
+        </ul>
+      </div>
+      <form class="book" data-demo="Your assessment request would go to Coach Omar's calendar. This preview sends nothing.">
+        <h4>Free assessment</h4>
+        <p>About an hour. Pick a day and a time.</p>
+        <div class="days" role="group" aria-label="Day">
+          <button type="button" class="pick" aria-pressed="false">Mon<small>Dec 7</small></button>
+          <button type="button" class="pick" aria-pressed="true">Tue<small>Dec 8</small></button>
+          <button type="button" class="pick" aria-pressed="false">Wed<small>Dec 9</small></button>
+          <button type="button" class="pick" aria-pressed="false">Thu<small>Dec 10</small></button>
+          <button type="button" class="pick" aria-pressed="false">Sat<small>Dec 12</small></button>
+        </div>
+        <div class="times" role="group" aria-label="Time">
+          <button type="button" class="pick" aria-pressed="false">7:00 am</button>
+          <button type="button" class="pick" aria-pressed="true">12:30 pm</button>
+          <button type="button" class="pick" aria-pressed="false">6:00 pm</button>
+        </div>
+        <button class="btn dark" type="submit">Book this time</button>
+        <p class="done" hidden role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-kid" aria-labelledby="tab-kid" hidden>
+      <div class="about">
+        <h3>Young athletes, middle school to college</h3>
+        <p>Speed, strength and confidence for the sport your athlete plays. Parents get a clear picture of what the work is and whether it is working.</p>
+        <div class="chips" aria-label="Sports"><span>Football</span><span>Basketball</span><span>Soccer</span><span>Track</span><span>Baseball</span><span>Your sport</span></div>
+        <ul>
+          <li><b>Safe progressions</b>Technique first. Load goes up when the movement is right.</li>
+          <li><b>Built around the season</b>Off-season building, in-season upkeep.</li>
+          <li><b>A report each term</b>The same scores, tested again, so you can see the change.</li>
+        </ul>
+      </div>
+      <form class="book" data-demo="Your request would go to Coach Omar with your athlete's details. This preview sends nothing.">
+        <h4>Book a youth assessment</h4>
+        <p>Tell us about your athlete and we will find a time.</p>
+        <label>Athlete's sport<select><option>Football</option><option>Basketball</option><option>Soccer</option><option>Track</option><option>Baseball</option><option>Something else</option></select></label>
+        <div class="two-col">
+          <label>Grade<select><option>6 to 8</option><option>9 to 10</option><option>11 to 12</option><option>College</option></select></label>
+          <label>Best days<select><option>Weekdays after school</option><option>Saturday</option><option>Either</option></select></label>
+        </div>
+        <label>Parent's phone<input type="tel" placeholder="201 555 0100" autocomplete="off"></label>
+        <button class="btn dark" type="submit">Request an assessment</button>
+        <p class="done" hidden role="status"></p>
+      </form>
+    </div>
+
+    <div class="panel" role="tabpanel" id="panel-team" aria-labelledby="tab-team" hidden>
+      <div class="about">
+        <h3>Bring the whole squad</h3>
+        <p>Group sessions for high school teams. One block of dates, one plan for the roster, and a coach with more than 20 years of coaching behind him.</p>
+        <ul>
+          <li><b>Off-season strength</b>Build the base before the first practice.</li>
+          <li><b>Pre-season conditioning</b>Arrive at week one already fit.</li>
+          <li><b>Team testing day</b>Every athlete scored, so the coach sees the roster on one page.</li>
+        </ul>
+      </div>
+      <form class="book" data-demo="Your team request would reach Coach Omar with the dates held on his calendar. This preview sends nothing.">
+        <h4>Request team dates</h4>
+        <p>For coaches and athletic directors.</p>
+        <label>School or club<input type="text" placeholder="School name" autocomplete="off"></label>
+        <div class="two-col">
+          <label>Sport<select><option>Football</option><option>Basketball</option><option>Soccer</option><option>Track</option><option>Baseball</option><option>Other</option></select></label>
+          <label>Athletes<select><option>Up to 12</option><option>13 to 20</option><option>21 to 30</option><option>More than 30</option></select></label>
+        </div>
+        <label>When<select><option>Winter block</option><option>Spring block</option><option>Summer block</option><option>Not sure yet</option></select></label>
+        <button class="btn dark" type="submit">Request team dates</button>
+        <p class="done" hidden role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="assess" id="assessment">
+  <div class="wrap grid">
+    <div>
+      <div class="head">
+        <h2>Every plan starts with a test.</h2>
+        <p class="lede">Most gyms guess. Here you get measured first, and the plan is written from what the test shows.</p>
+      </div>
+      <ul class="measures">
+        <li><span class="unit">VO<sub class="two">2</sub></span><div><b>How you breathe under effort</b><br>A VO<sub class="two">2</sub> max test shows how much oxygen your body can use when the work gets hard.</div></li>
+        <li><span class="unit">L / R</span><div><b>What each leg is doing</b><br>Sensors on both legs show whether one side is carrying the other.</div></li>
+        <li><span class="unit">1&ndash;10</span><div><b>How you move</b><br>Mobility and strength, scored one area at a time, with the reason for each score.</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="report" role="img" aria-label="Sample assessment report with scores at the first test and at week 12">
+        <header><b>Sample report</b><span class="small">Test 1 and week 12</span></header>
+        <div class="bar"><span>Hip mobility</span><i style="--then:40%;--now:70%"></i><b>7</b></div>
+        <div class="bar"><span>Ankle mobility</span><i style="--then:50%;--now:60%"></i><b>6</b></div>
+        <div class="bar"><span>Core strength</span><i style="--then:30%;--now:60%"></i><b>6</b></div>
+        <div class="bar"><span>Left-right balance</span><i style="--then:60%;--now:90%"></i><b>9</b></div>
+        <div class="bar"><span>Conditioning</span><i style="--then:50%;--now:80%"></i><b>8</b></div>
+        <div class="key"><span style="--k:#0E1B4D">First test</span><span style="--k:#1B3FD8">Week 12</span></div>
+      </div>
+      <div class="challenge">
+        <div><b>5-week challenge</b><br>Five weeks, tested at the start and the end.</div>
+        <a class="btn dark" href="#train">Hold my spot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="well" id="wellness">
+  <div class="wrap">
+    <div class="head">
+      <h2>Teas and herbs, blended by Coach Omar.</h2>
+      <p class="lede">The same care that goes into a training plan goes into what is in the cup. Order online and pick up at the gym, or have it shipped.</p>
+    </div>
+    <div class="shelf">
+      <div class="tin">
+        <div class="lid"><svg viewBox="0 0 36 36"><path d="M18 31V15M18 21c-7 0-10-4-10-10 6 0 10 3 10 10ZM18 17c0-6 3-9 9-9 0 6-3 9-9 9Z"/></svg></div>
+        <h3>Morning blend</h3>
+        <p>Name, ingredients and price to come from Omar.</p>
+        <button class="btn" type="button" data-demo="Orders would go through an online checkout. This preview sells nothing.">Add to order</button>
+      </div>
+      <div class="tin">
+        <div class="lid"><svg viewBox="0 0 36 36"><path d="M7 14h18v6a9 9 0 0 1-18 0v-6ZM25 16h3a3 3 0 0 1 0 6h-3M12 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4"/></svg></div>
+        <h3>After-training blend</h3>
+        <p>Name, ingredients and price to come from Omar.</p>
+        <button class="btn" type="button" data-demo="Orders would go through an online checkout. This preview sells nothing.">Add to order</button>
+      </div>
+      <div class="tin">
+        <div class="lid"><svg viewBox="0 0 36 36"><path d="M8 28c0-12 8-20 20-20 0 12-8 20-20 20ZM8 28 22 14"/></svg></div>
+        <h3>Evening blend</h3>
+        <p>Name, ingredients and price to come from Omar.</p>
+        <button class="btn" type="button" data-demo="Orders would go through an online checkout. This preview sells nothing.">Add to order</button>
+      </div>
+    </div>
+    <p class="done" id="shop-done" hidden role="status"></p>
+    <div class="coach">
+      <p><b>Nutrition coaching.</b> A food plan that fits your training, with regular check-ins. Add it to any program.</p>
+      <a class="btn dark" href="#train">Ask about nutrition coaching</a>
+    </div>
+  </div>
+</section>
+
+<section class="pod" id="podcast">
+  <div class="wrap grid">
+    <div>
+      <h2>The podcast is coming.</h2>
+      <p class="lede">Coach Omar, in conversation. Name and first episodes to be announced.</p>
+      <form class="notify" data-demo="You would get one email when the first episode is out. This preview saves nothing.">
+        <input type="email" placeholder="Your email" aria-label="Your email" autocomplete="off">
+        <button class="btn" type="submit">Tell me when it starts</button>
+        <p class="done" hidden role="status" style="flex-basis:100%;background:#1B3FD8"></p>
+      </form>
+    </div>
+    <ul class="eps">
+      <li><span class="play"><svg viewBox="0 0 18 18"><path d="M3 1.5v15l13-7.5z"/></svg></span><div><b>Episode 1</b><br><span>Title to come</span></div><span>Soon</span></li>
+      <li><span class="play"><svg viewBox="0 0 18 18"><path d="M3 1.5v15l13-7.5z"/></svg></span><div><b>Episode 2</b><br><span>Title to come</span></div><span>Soon</span></li>
+      <li><span class="play"><svg viewBox="0 0 18 18"><path d="M3 1.5v15l13-7.5z"/></svg></span><div><b>Episode 3</b><br><span>Title to come</span></div><span>Soon</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="feed" id="feed">
+  <div class="wrap">
+    <div class="head">
+      <h2>This week at O<sub class="two">2</sub>-Zone.</h2>
+      <p class="lede">New clips from the gym floor, several times a week. The same clips show up here and on Instagram.</p>
+    </div>
+    <div class="reels">
+      <div class="reel" style="--bg:#1B3FD8"><span class="day">Monday</span><div><div class="over">Drill of the week</div><div class="sub">Single-leg hops, 3 sets</div></div></div>
+      <div class="reel" style="--bg:#0E1B4D"><span class="day">Wednesday</span><div><div class="over">Athlete spotlight</div><div class="sub">Week 1 to week 12</div></div></div>
+      <div class="reel" style="--bg:#2F6B4F"><span class="day">Friday</span><div><div class="over">From the tea shelf</div><div class="sub">What is in this blend</div></div></div>
+      <div class="reel" style="--bg:#C8401F"><span class="day">Sunday</span><div><div class="over">Podcast clip</div><div class="sub">60 seconds from the episode</div></div></div>
+    </div>
+    <div class="foot">
+      <p>These four tiles stand in for real clips. See the notes below for how they would get made.</p>
+      <a class="btn dark" href="#notes">How the posting runs</a>
+    </div>
+  </div>
+</section>
+
+<div class="visit">
+  <div class="wrap grid">
+    <div>
+      <h2>Come get tested.</h2>
+      <address>O2-Zone Sports Performance Lab<br>719-721 Ocean Avenue, Jersey City, New Jersey</address>
+    </div>
+    <div class="cta"><a class="btn" href="#train">Book a free assessment</a></div>
+  </div>
+</div>
+</main>
+
+<section class="notes" id="notes">
+  <div class="wrap">
+    <div class="sheet">
+      <h2>Omar, some notes on what you just looked at.</h2>
+      <p>This is a sketch. I built it so you have something real to react to, and so you can tell me what is wrong with it. Nothing on this page books, sells or saves anything yet.</p>
+      <p>The idea is one front door for everything you do: personal training, young athletes, team bookings, the teas and herbs, and the podcast. Each one gets its own way in and its own way to book or buy.</p>
+
+      <h3>How the posting would run</h3>
+      <p>You said you post about once a month and want a steadier rhythm. This is the routine I would set up, so that it costs you about ten minutes a week.</p>
+      <ol class="steps">
+        <li><div><b>Film one session on your phone.</b> No script. One drill, one athlete or one thing you are brewing.</div></li>
+        <li><div><b>AI cuts it into short clips.</b> It trims the dead time, adds captions and puts the text on screen, in your colors.</div></li>
+        <li><div><b>You approve from your phone.</b> You see each clip and its caption before anything goes out. Change a word or skip one.</div></li>
+        <li><div><b>The clips post on a schedule.</b> Three or four a week to Instagram, and the same clips fill the section above on your site.</div></li>
+      </ol>
+
+      <h3>What is a stand-in on this page</h3>
+      <ul class="plain">
+        <li>Every photo and clip. The real site uses your gym, your athletes and your logo.</li>
+        <li>The sports list, the tea names, and the podcast name and episodes.</li>
+        <li>The dates and times in the booking box, and the scores in the sample report.</li>
+        <li>The three numbers under the headline. I took them from your public pages. Confirm each one before it goes live.</li>
+        <li>Prices. I left them off until you tell me how you want to show them.</li>
+      </ul>
+
+      <h3>What I would need from you</h3>
+      <ul class="plain">
+        <li>An hour to walk through your programs, your prices and who you most want to reach.</li>
+        <li>Your logo, and any photos and video you already have.</li>
+        <li>What you use to book and take payment today.</li>
+      </ul>
+      <p class="sign">Vikas<br><a href="mailto:vikas@erraballi.org">vikas@erraballi.org</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Sample concept. Not the live O2-Zone site.</span>
+    <span>Built by <a href="https://erraballi.ai/studios/">Vikas Erraballi</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* hero: draw a sample VO2 ramp curve */
+  var svg = document.getElementById('ramp');
+  if (svg) {
+    var narrow = window.matchMedia('(max-width: 640px)').matches;
+    var W = narrow ? 520 : 1120, H = narrow ? 300 : 300, n = narrow ? 90 : 150, seed = 7, pts = [], peakY = 62, peakX = 0;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i <= n; i++) {
+      var t = i / n;
+      var rise = 1 - Math.exp(-3.4 * Math.max(0, t - 0.04));
+      var level = Math.min(rise / 0.93, 1);
+      var breath = Math.sin(i * 0.9) * (5 + 6 * t) + (rnd() - 0.5) * 9;
+      if (narrow) breath *= 1.25;
+      var y = (H - 34) - level * (H - 34 - peakY) + breath * (level > 0.985 ? 0.5 : 1);
+      var x = 20 + t * (W - 40);
+      if (!peakX && level >= 0.995) peakX = x;
+      pts.push(x.toFixed(1) + ' ' + y.toFixed(1));
+    }
+    var ns = 'http://www.w3.org/2000/svg', html = '';
+    [100, 180, 260].forEach(function (y) { html += '<line class="gridline" x1="20" x2="' + (W - 20) + '" y1="' + y + '" y2="' + y + '"/>'; });
+    html += '<line class="plateau" x1="20" x2="' + (W - 20) + '" y1="' + peakY + '" y2="' + peakY + '"/>';
+    html += '<path class="trace" d="M' + pts.join(' L') + '"/>';
+    html += '<g class="peak"><circle class="peak-dot" cx="' + peakX + '" cy="' + peakY + '" r="8"/>' +
+            '<text class="peak-label" x="' + (peakX - 18) + '" y="' + (peakY - 20) + '" text-anchor="end">VO₂ max</text></g>';
+    svg.removeAttribute('preserveAspectRatio');
+    svg.innerHTML = html;
+    var path = svg.querySelector('.trace');
+    path.style.setProperty('--len', Math.ceil(path.getTotalLength()));
+  }
+
+  /* tabs */
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') select(tabs[(i + 1) % tabs.length], true);
+      if (e.key === 'ArrowLeft') select(tabs[(i + tabs.length - 1) % tabs.length], true);
+    });
+  });
+
+  /* day and time pickers */
+  [].forEach.call(document.querySelectorAll('.days, .times'), function (group) {
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('.pick');
+      if (!b) return;
+      [].forEach.call(group.querySelectorAll('.pick'), function (p) { p.setAttribute('aria-pressed', p === b); });
+    });
+  });
+
+  /* demo actions: nothing is sent or stored */
+  [].forEach.call(document.querySelectorAll('form[data-demo]'), function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = f.querySelector('.done');
+      d.textContent = f.getAttribute('data-demo');
+      d.hidden = false;
+    });
+  });
+  [].forEach.call(document.querySelectorAll('button[data-demo]'), function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById('shop-done');
+      d.textContent = b.getAttribute('data-demo');
+      d.hidden = false;
+    });
+  });
+})();
+</script>
+<script defer src="/site.js"></script>
+</body>
+</html>
