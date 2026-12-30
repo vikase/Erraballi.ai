@@ -35,7 +35,7 @@ h1{font-size:38px;font-weight:700;margin:2px 0 6px}
 .tonight b{font-family:var(--disp);font-size:19px;display:block}
 .tonight p{margin:4px 0 0;font-size:14.5px;opacity:.9}
 </style>
-<div class="concept" role="note"><div class="wrap">Sample concept for Chef Aarthi Sampath. Not an official Drāvida page. Built from public sources by <a href="https://erraballi.ai/">erraballi.ai</a>.</div></div>
+<div class="concept" role="note"><div class="wrap">Sample concept for Chef Aarthi Sampath. Not an official Drāvida page. Built from public sources by <a href="https://erraballi.ai/">erraballi.ai</a>. See the "For Aarthi" tab.</div></div>
 <div class="wrap">
 <header>
   <div class="eyebrow">211 1st Ave at 13th St · East Village</div>
@@ -51,7 +51,7 @@ h1{font-size:38px;font-weight:700;margin:2px 0 6px}
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
-nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 6px;font-weight:600;font-size:14.5px}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-weight:600;font-size:13.5px;white-space:nowrap}
 nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 section[hidden]{display:none}
 .sec-h{font-size:22px;margin:22px 0 4px}.sub{color:var(--mute);font-size:14.5px;margin:0 0 12px}
@@ -60,6 +60,7 @@ section[hidden]{display:none}
   <button role="tab" data-tab="order" aria-selected="true">Order</button>
   <button role="tab" data-tab="story" aria-selected="false">Story</button>
   <button role="tab" data-tab="know" aria-selected="false">Know first</button>
+  <button role="tab" data-tab="chef" aria-selected="false">For Aarthi</button>
 </div></nav>
 
 <style>
@@ -182,20 +183,44 @@ section[hidden]{display:none}
     <li>Chef Sampath often comes out to tables. Ask her which dish changed most between the place it came from and her kitchen.</li>
     <li>The Black Forest cake is the Indian birthday-bakery version. She learned only later that it is German.</li>
   </ul></div>
-  <div class="card"><h3>For Chef Sampath: what this could become</h3>
-    <p>This page is a sample. It was assembled in one evening from your public menu and published interviews. A real version would be built around what you want a guest to feel and do. Some directions:</p>
-    <ul>
-      <li>A QR code at the table or in the Resy confirmation, so guests arrive knowing the stories.</li>
-      <li>Your own words and photos for each dish, with prices and tonight's specials.</li>
-      <li>Starting orders by party size and by diet, set by you.</li>
-      <li>A separate page for Jam &amp; Jaggery and for private dining enquiries.</li>
-      <li>Menu changes made by your team in minutes, with no developer.</li>
-    </ul>
-    <p>Vikas Erraballi · <a href="mailto:vikas@erraballi.org">vikas@erraballi.org</a></p>
-  </div>
   <div class="card src"><h3 style="color:var(--ink)">Sources</h3>
     <p>Menu and rules: <a href="https://dravidanyc.com/">dravidanyc.com</a>. Reporting and reviews: <a href="https://blog.resy.com/2026/06/dravida-nyc/">Resy</a>, <a href="https://evgrieve.com/search/label/Dr%C4%81vida%20Indian%20Diaspora">EV Grieve</a>, <a href="https://www.amny.com/news/food-network-aarthi-sampath-dravida-east-village/">amNY</a>, <a href="https://secretnyc.co/food-network-chef-aarthi-sampath-interview-new-indian-restaurant-dravida/">Secret NYC</a>, <a href="https://homegrown.co.in/homegrown-explore/drvidas-chef-aarthi-sampath-on-making-food-shaped-by-memory-cultural-exchange">Homegrown</a>, <a href="https://www.theadventuristmagazine.com/city-guides/northeast/new-york/review-dravida-restaurant-chef-aarthi-sampath">The Adventurist</a>, <a href="https://www.desifoodfix.com/reviews/dravida-east-village-nyc-review">Desi Food Fix</a>, <a href="https://thebridgem.com/dravidnyc-7-must-order-dishes/">The Bridge</a>, <a href="https://www.tripadvisor.com/Restaurant_Review-g60763-d34507935-Reviews-Dravida-New_York_City_New_York.html">Tripadvisor</a>.</p>
     <p>The menu was read from the restaurant's site on Dec 29, 2026 and may change. The starting order is a sample. The wider history of each dish (indenture dates, dish origins) is general background, not from the restaurant.</p>
+  </div>
+</section>
+
+<style>
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cta a{display:inline-block;border-radius:999px;padding:11px 18px;font-weight:600;text-decoration:none;border:1px solid var(--accent)}
+.cta a.go{background:var(--accent);color:var(--bg)}
+</style>
+<section id="chef" hidden>
+  <h2 class="sec-h">Chef Sampath, this is a sample of my work</h2>
+  <p class="sub">From Vikas Erraballi, who ate at Drāvida on December 29.</p>
+  <div class="card">
+    <h3>What I do</h3>
+    <p>I run <a href="https://erraballi.ai/">erraballi.ai</a>. I put AI to work in owner-run businesses, and I build websites and simple tools for small businesses. Each project has one price, agreed before I start.</p>
+    <p>I built this guide in one evening from your public menu and your interviews. The stories were already yours. The guide puts them in a guest's hand at the table.</p>
+  </div>
+  <div class="card">
+    <h3>What this could become for Drāvida</h3>
+    <p>You decide what a guest should feel and do. I build around that. Some directions:</p>
+    <ul>
+      <li>A QR code at the table or a link in the reservation email, so guests arrive knowing the stories.</li>
+      <li>Your own words and photos for each dish, with prices and tonight's specials.</li>
+      <li>Starting orders by party size and by diet, chosen by you.</li>
+      <li>Pages for Jam &amp; Jaggery and for private dining enquiries.</li>
+      <li>Menu changes your team makes in minutes, with no developer.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Bring one idea to a short call</h3>
+    <p>Pick a time this week. You leave the call knowing what I would build, what it costs, and how soon it could be live.</p>
+    <div class="cta">
+      <a class="go" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1jHISP8S2GDwUF7lY6rLtVdG1cBAIOx66GSgnRHke8T_qgIM_AsF014SqoeSRx9PueqOACPDyM">Book a call</a>
+      <a href="https://erraballi.ai/studios/">See other work</a>
+    </div>
+    <p style="margin-top:12px">Or write to <a href="mailto:vikas@erraballi.org">vikas@erraballi.org</a>.</p>
   </div>
 </section>
 </div>
@@ -335,12 +360,13 @@ document.getElementById("filters").addEventListener("click",e=>{
 document.querySelector("nav").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x===b);
-  for(const s of ["order","story","know"])document.getElementById(s).hidden=s!==b.dataset.tab;
+  for(const s of ["order","story","know","chef"])document.getElementById(s).hidden=s!==b.dataset.tab;
   window.scrollTo({top:document.querySelector("nav").offsetTop});
 });
 document.getElementById("reset").onclick=()=>{q=pick();save();render()};
 document.getElementById("show").onclick=()=>{document.getElementById("list").hidden=false};
 document.getElementById("close").onclick=()=>{document.getElementById("list").hidden=true};
+if(location.hash==="#chef")document.querySelector('nav button[data-tab="chef"]').click();
 window.claude?.hot?.snapshot(()=>({q}));
 window.claude?.hot?.ready?window.claude.hot.ready(load):load(window.claude?.hot?.data??{});
 </script>
