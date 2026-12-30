@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theodora table guide</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A table guide for dinner at Theodora in Fort Greene: the menu, what to order and why the place is special.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: phone-first single column, sticky tab bar, sticky order tray; sea-slate ink with an ember accent */
+:root{--bg:#edf0f1;--card:#fafbfb;--ink:#14262e;--mute:#566a73;--line:#cdd6da;--accent:#c2410c;--sea:#0f766e;--chip:#dfe6e8;
+--disp:"Familjen Grotesk","Avenir Next",system-ui,sans-serif;--body:"Instrument Sans",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1a20;--card:#15262e;--ink:#e8eef0;--mute:#9bb0b8;--line:#2a3f48;--accent:#fb923c;--sea:#5eead4;--chip:#1e343d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1a20;--card:#15262e;--ink:#e8eef0;--mute:#9bb0b8;--line:#2a3f48;--accent:#fb923c;--sea:#5eead4;--chip:#1e343d}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding-bottom:96px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 12px}
+.eyebrow{font-size:13px;color:var(--mute);letter-spacing:.04em}
+h1{font-size:38px;font-weight:700;margin:2px 0 6px}
+.lede{color:var(--mute);margin:0}
+.tonight{margin:14px 0 4px;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}
+.tonight b{font-family:var(--disp);font-size:19px;display:block}
+.tonight p{margin:4px 0 0;font-size:14.5px;opacity:.92}
+</style>
+<div class="wrap">
+<header>
+  <div class="eyebrow">7 Greene Ave at Fulton St · Fort Greene, Brooklyn</div>
+  <h1>Theodora</h1>
+  <p class="lede">Fish hung to dry-age for up to a week, then cooked over charcoal and fruit wood. The chef is Israeli, his partner is from Mexico City, and the menu borrows from both.</p>
+  <div class="tonight">
+    <b>Our table: Wed Dec 30, 7:30 pm</b>
+    <p>Six of us in the dining room. Here is what the place is about, what is on the menu, and a starting order to argue over.</p>
+  </div>
+</header>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav button{flex:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-weight:600;font-size:13.5px;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section[hidden]{display:none}
+.sec-h{font-size:22px;margin:22px 0 4px}.sub{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+</style>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" data-tab="order" aria-selected="true">Order</button>
+  <button role="tab" data-tab="why" aria-selected="false">Why it's special</button>
+  <button role="tab" data-tab="decode" aria-selected="false">Decoder</button>
+  <button role="tab" data-tab="know" aria-selected="false">Visit</button>
+</div></nav>
+
+<style>
+.note{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{font-family:var(--disp);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--sea);margin:18px 0 8px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.dish.on{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:12px 12px 10px 14px}
+.info{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}
+.name{font-family:var(--disp);font-weight:700;font-size:17px;display:block}
+.desc{font-size:14.5px;display:block;margin-top:2px}
+.price{font-family:var(--body);font-weight:500;font-size:14px;color:var(--mute);white-space:nowrap}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;background:var(--chip);border-radius:6px;padding:1px 7px}
+.tag.fav{background:var(--accent);color:var(--bg)}
+.tag.aged{background:var(--sea);color:var(--bg)}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.qty span{min-width:18px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.more{border-top:1px dashed var(--line);padding:10px 14px 12px;font-size:14.5px}
+.more p{margin:0 0 6px}.more p:last-child{margin:0}.more b{color:var(--sea)}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0 2px}
+.meter{font-size:12.5px;color:var(--mute)}
+.bar{display:flex;gap:3px;margin-top:2px}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--chip)}
+.bar i.f{background:var(--accent)}
+.hint{font-size:13px;color:var(--mute);margin:10px 0}
+</style>
+<div class="wrap">
+<section id="order">
+  <h2 class="sec-h">Build the order for six</h2>
+  <p class="sub">A starting order for the table is loaded: 18 plates to share, with the running cost. Tap a dish for its background, its flavor profile and what reviewers say. Change it with + and −, then tap "Copy my picks" and paste it in the group chat.</p>
+  <p class="note">Dishes and prices are from Theodora's posted dinner menu. A garnish or two may change with the season.</p>
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="fav" aria-pressed="false">Most praised</button>
+    <button data-f="aged" aria-pressed="false">Dry-aged</button>
+    <button data-f="veg" aria-pressed="false">Vegetarian</button>
+    <button data-f="meat" aria-pressed="false">Meat</button>
+    <button data-f="new" aria-pressed="false">Under $20</button>
+  </div>
+  <div id="menu"></div>
+  <p class="hint">The flavor bars are estimates from the dish descriptions. They are not from the restaurant. Dessert has its own menu at the table. Allergy or food you avoid? Tell Vikas so the order covers you.</p>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.card ul{margin:0;padding-left:18px}.card li{margin-bottom:5px}
+.num{font-family:var(--disp);font-weight:700;color:var(--accent);font-size:14px;letter-spacing:.06em}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}.tl span{font-family:var(--disp);font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:6px 0}
+.steps li::before{content:counter(s);font-family:var(--disp);font-weight:700;color:var(--bg);background:var(--sea);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;margin-top:1px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.score div{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.score b{font-family:var(--disp);font-size:19px;display:block}
+.src{font-size:13.5px;color:var(--mute)}
+</style>
+<section id="why" hidden>
+  <h2 class="sec-h">What makes Theodora special</h2>
+  <p class="sub">Five things you will not find together anywhere else in the city.</p>
+  <div class="card">
+    <div class="num">1 · THE FISH IS AGED LIKE STEAK</div>
+    <h3>Dry-aged fish</h3>
+    <p>Look for the glass-fronted cabinet with whole fish hanging by their tails. That is the dry-ager.</p>
+    <ol class="steps">
+      <li>The fish arrives very fresh. The chef sends back anything less.</li>
+      <li>It is gutted, the gills come out, and the blood is stripped away.</li>
+      <li>It hangs in a closed, climate-controlled cabinet. Branzino and trout stay four or five days. Hiramasa stays seven.</li>
+      <li>Water leaves the flesh. What remains is firmer and more savoury.</li>
+    </ol>
+    <p>On the menu, (DA) marks the dry-aged fish: the hiramasa, the tilefish ceviche, the trout and the branzino. What to notice at the table: skin that crackles, flesh that lifts off the bone cleanly, and a deeper, almost meaty taste. Blechman calls it an old Japanese technique.</p>
+  </div>
+  <div class="card">
+    <div class="num">2 · THE FIRE</div>
+    <h3>Two fires, both from Catalonia</h3>
+    <p>Josper has made charcoal grills and ovens in Catalonia since 1969. The menu is split by which one cooks your food.</p>
+    <p><b>From the sea</b> comes off the Josper mangal, an open grill built for Middle Eastern cooking: octopus, black cod, prawns, the swordfish skewer.</p>
+    <p><b>Large format</b> comes out of the Josper oven: the trout, the branzino, the chicken, the lamb. The closed oven runs at about 1,000°F on Nicaraguan charcoal with cherry, hickory and apple wood. It keeps the food moist while the smoke flavors it.</p>
+  </div>
+  <div class="card">
+    <div class="num">3 · THE CHEF WAS AN ACUPUNCTURIST</div>
+    <h3>Tomer Blechman</h3>
+    <ul class="tl">
+      <li><span>Israel</span><div>Grew up in Ra'anana, near Tel Aviv.</div></li>
+      <li><span>2006</span><div>Moved to Brooklyn to practise acupuncture. His Israeli licence was not accepted, so he turned to cooking.</div></li>
+      <li><span>Then</span><div>Cooked at Gramercy Tavern, Maialino, Lupa, Cookshop and Bar Bolonat.</div></li>
+      <li><span>2017</span><div>Opened Miss Ada, two blocks away. The name is a pun on <i>misada</i>, Hebrew for restaurant.</div></li>
+      <li><span>2020</span><div>Cooked a one-night supper club on a big grill at Pioneer Works. That night gave him the idea for Theodora.</div></li>
+      <li><span>2024</span><div>Opened Theodora in February, then the bakery Thea in August.</div></li>
+    </ul>
+    <p style="margin-top:8px">The acupuncture years still shape the food. He has said food is the first thing that can heal you. So the kitchen uses little fat and lets smoke do the seasoning. He wants you to feel good the next morning.</p>
+  </div>
+  <div class="card">
+    <div class="num">4 · THREE COUNTRIES IN ONE KITCHEN</div>
+    <h3>Tel Aviv, Mexico City, Brazil</h3>
+    <p>Co-owner Gerardo Estevez is from Mexico City. He was a culinary student on the line at Miss Ada when the two met. A third chef is Brazilian.</p>
+    <p>That is why a Mediterranean menu has ceviche with charred pineapple, prawns with pineapple pico de gallo, a trout dressed red and green, and a cachaça cocktail named for a Brazilian river spirit. Blechman describes the room as Mexico City meets Tel Aviv, with Tulum in the back.</p>
+  </div>
+  <div class="card">
+    <div class="num">5 · BREAD AND DRINKS ARE NOT AN AFTERTHOUGHT</div>
+    <h3>A bakery and an award</h3>
+    <p>The bread is baked each day at Thea, the sister bakery around the corner, and carried over. Pastry chef Christina Kavalis came from Sullivan Street Bakery and Milk Bar.</p>
+    <p>VinePair gave Theodora its 2024 award for Food and Beverage Program of the Year. The wine list is all natural and reads like a book: first by producer with each maker's story, then by style.</p>
+  </div>
+  <div class="card">
+    <h3>What the critics say</h3>
+    <div class="score">
+      <div><b>Listed</b>Michelin Guide</div>
+      <div><b>5 / 5</b>Time Out</div>
+      <div><b>8.2</b>The Infatuation</div>
+      <div><b>No. 1</b>Beli's Brooklyn list, 2024</div>
+    </div>
+    <p style="margin-top:10px">The praise: the trout, the black cod, the lamb, the ceviche and the bread. The gripes: plates are small for the price and the room is loud.</p>
+  </div>
+  <div class="card">
+    <h3>The name</h3>
+    <p>None of the articles I read explains it. Theodora is a Greek name meaning gift of God, and the bakery Thea shortens it. Ask your server where it comes from.</p>
+  </div>
+</section>
+
+<style>
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
+.term button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.term b{font-family:var(--disp);font-size:16.5px}.term span{font-size:13px;color:var(--mute)}
+.term p{margin:0;padding:0 14px 12px;font-size:14.5px}
+</style>
+<section id="decode" hidden>
+  <h2 class="sec-h">Menu decoder</h2>
+  <p class="sub">Tap a word to see what it is and how it tastes.</p>
+  <div id="terms"></div>
+  <h2 class="sec-h">The drinks are named for gods and spirits</h2>
+  <p class="sub">Each name is a myth or a pun tied to what is in the glass. All cocktails are $20.</p>
+  <div id="drinks"></div>
+  <div class="card" style="margin-top:12px"><h3>The rest of the list</h3><ul>
+    <li><b>Wine by the glass, $15 to $20.</b> All natural. Sparkling: Salad Days from Paso Robles, or a pink Secco from the Mosel. White and orange from Catalonia, Portugal, Alsace and Slovenia. Reds from Spain, Austria and the Loire.</li>
+    <li><b>Zero proof, $10 to $17.</b> Kali, Kappa and Bala are full cocktails without alcohol. Gazoz is a house-fermented cherry and shishito pepper soda. Gut Feeling is a non-alcoholic bottle from the Austrian winery Gut Oggau.</li>
+    <li><b>Shots, $12.</b> M&amp;M and Tubi. Tubi is an Israeli citrus and herb liqueur.</li>
+    <li><b>Mezcal tasting, $37.</b> Three one-ounce pours chosen by the house.</li>
+    <li><b>Beer and cider, $10 to $13.</b> An IPA, a rice lager from Threes in Brooklyn, a Breton cider, Pacifico.</li>
+    <li>For wine, say what you like and let the server pick. The full list reads like a book, with each maker's story.</li>
+  </ul></div>
+</section>
+
+<section id="know" hidden>
+  <h2 class="sec-h">Know before you sit</h2>
+  <p class="sub">Practical notes from diners' reports.</p>
+  <div class="card"><h3>The plan</h3><ul>
+    <li>Wednesday Dec 30, 7:30 pm. Table for six in the dining room, under Vikas.</li>
+    <li>7 Greene Ave, at Fulton St. The restaurant's number is 929-692-6360.</li>
+  </ul></div>
+  <div class="card"><h3>At the table</h3><ul>
+    <li>It is loud. The Infatuation compared the back room's acoustics to a bunker.</li>
+    <li>The za'atar kubaneh that older reviews rave about is not on the posted menu. Ask if it is back.</li>
+    <li>Ask the server to send plates in rounds, and to help take the branzino off the bone.</li>
+    <li>The trout comes with no sides. Keep some bread for its sauces.</li>
+    <li>Ask if the black cod collar is available. It is off the menu and regulars recommend it.</li>
+    <li>Plates are made for sharing. For six, about three plates a person works.</li>
+  </ul></div>
+  <div class="card"><h3>Getting there</h3><ul>
+    <li>The restaurant sits directly above the Lafayette Av station on the C train.</li>
+    <li>The G stops next door at Fulton St. Atlantic Av–Barclays Ctr (2, 3, 4, 5, B, D, N, Q, R) is about a ten-minute walk.</li>
+    <li>From New Jersey: PATH to World Trade Center, then the C from Chambers St toward Brooklyn. Check the night's service before you leave.</li>
+    <li>Early? Greenlight Bookstore is a short walk away on Fulton St.</li>
+  </ul></div>
+  <div class="card"><h3>Table talk</h3><ul>
+    <li>Find the dry-ager and count the fish hanging in it.</li>
+    <li>Amba, the mango sauce on the lamb, began in India. Its name comes from the word for mango. Baghdadi Jewish traders carried it from Bombay to Iraq, and Iraqi Jews took it to Israel.</li>
+    <li>The red-and-green trout echoes a famous grilled fish from Mexico City, where the co-owner grew up.</li>
+    <li>Fish décor is everywhere: on the menu, on the matchboxes by the door.</li>
+  </ul></div>
+  <div class="card src"><h3 style="color:var(--ink)">Sources</h3>
+    <p><a href="https://www.theodoranyc.com/menu2">Theodora's dinner and drinks menus</a> , <a href="https://guide.michelin.com/us/en/new-york-state/brooklyn/restaurant/theodora">Michelin Guide</a>, <a href="https://www.theinfatuation.com/new-york/reviews/theodora">The Infatuation</a>, <a href="https://www.timeout.com/newyork/news/have-a-whole-different-experience-of-how-to-eat-a-fish-at-this-new-brooklyn-restaurant-022624">Time Out</a>, <a href="https://www.bkmag.com/?p=78066">Brooklyn Magazine</a>, <a href="https://blog.resy.com/2024/08/how-to-get-into-theodora/">Resy</a>, <a href="https://vinepair.com/articles/2024-next-wave-theodora/">VinePair</a>, <a href="https://www.jta.org/2024/09/06/ny/an-israeli-restaurant-empire-grows-in-brooklyn">JTA</a>, <a href="https://secretnyc.co/theodora-nyc">Secret NYC</a>, <a href="https://eatingwithziggy.com/2025/12/26/theodora-a-hanukkah-miracle-in-fort-greene/">Eating With Ziggy</a>, <a href="https://thetastebud.substack.com/p/theodora">The Taste Bud</a>, and diner reviews on Tripadvisor, Yelp and Corner.</p>
+    <p>The starting order and flavor bars are suggestions made for this guide. Word origins, the myths behind the cocktail names and the amba story are general background, not from the restaurant. Prices are from the posted menu.</p>
+  </div>
+</section>
+</div>
+
+<style>
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+#tray .wrap{display:flex;align-items:center;gap:10px}
+#count{flex:1;font-size:12.5px;line-height:1.3}#count b{font-family:var(--disp);font-size:17px;display:block}
+#tray button{border:1px solid var(--bg);background:transparent;color:var(--bg);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600}
+#list{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:20px 0 40px}
+#list[hidden]{display:none}#list li{padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}
+#list ol{padding-left:0;list-style:none}#list .x{float:right;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
+</style>
+<div id="tray"><div class="wrap">
+  <div id="count"><b>—</b></div>
+  <button id="copy">Copy my picks</button>
+  <button id="show">List</button>
+</div></div>
+<div id="list" hidden><div class="wrap">
+  <button class="x" id="close">Close</button>
+  <h2 class="sec-h" style="margin-top:0">Order for the table</h2>
+  <ol id="lines"></ol>
+  <p><button class="x" id="reset" style="float:none">Reset to the starting order</button></p>
+</div></div>
+
+<script>
+// f = [smoke, acid, richness, heat], each 0 to 3. c = price in dollars.
+const D=[
+["Crudo"],
+{id:"cev",n:"Tilefish Ceviche",c:21,d:"Lime vinaigrette, wood-fired pineapple, cilantro, basil",t:["aged","fav"],p:2,f:[1,3,1,1],
+ s:"The Latin American side of the kitchen, made with dry-aged tilefish. Earlier versions used striped bass and red snapper.",
+ b:"The Infatuation says to give it your full attention. A recent diner called it some of the best ceviche they have had."},
+{id:"hira",n:"Hiramasa",c:20,d:"Finger limes, avocado, dashi",t:["aged"],p:1,f:[0,2,2,0],
+ s:"Yellowtail kingfish aged seven days. The clearest way to taste what dry-aging does to raw fish: firmer, less watery, more savoury.",
+ b:"Resy's and Time Out's pick. One blogger found the fish lost under its sauces. Taste a slice plain first."},
+{id:"tuna",n:"Bluefin Tuna",c:22,d:"Tonnato, mango, habanero, rhubarb, lavash",t:[],p:0,f:[0,2,3,2],
+ s:"Served on crisp lavash. Tonnato is an Italian sauce made from tuna itself, so this is tuna on tuna.",
+ b:"Brooklyn Magazine loved an earlier version. One blogger thought the toppings did not quite work together."},
+["Bread"],
+{id:"hum",n:"Pita with Monkfish Liver 'Nduja Hummus",c:16,d:"Wood-fired pita, hummus, monkfish liver \"'nduja\"",t:["fav","new"],p:1,f:[1,0,3,2],
+ s:"Monkfish liver is the foie gras of the sea, known as ankimo in Japan. Here it stands in for pork in 'nduja, the spicy spreadable salami of Calabria.",
+ b:"Michelin's inspectors name it as the way to begin."},
+{id:"pita",n:"Pita with Hummus, Tahini, Shifka",c:12,d:"The vegan version, with pickled hot peppers",t:["veg","vgn","new"],p:0,f:[0,1,2,2],
+ s:"Shifka are the small pickled hot peppers on every Israeli hummus counter.",
+ b:"One blogger found the pita fresh and chewy and the hummus smooth, though short of the city's best."},
+{id:"sour",n:"Sourdough",c:17,d:"Whipped ricotta, brown butter, honey, sage",t:["veg","new"],p:1,f:[0,0,3,0],
+ s:"The loaf comes from Thea, the sister bakery around the corner, which also sells it to take home.",
+ b:"The most photographed dish on Yelp and a standout for one blogger. Another found it too close to dessert. One for the table is enough."},
+{id:"laffa",n:"Seeded Laffa",c:16,d:"Eggplant, parsley, balsamic, sesame",t:["veg","vgn","new"],p:1,f:[2,1,2,0],
+ s:"Laffa is the Iraqi-style flatbread of Israeli grills: bigger and chewier than pita, made to wrap and scoop.",
+ b:"A must-order for one diner and on Resy's list."},
+{id:"khubz",n:"Wood-Fired Sesame Khubz",c:19,d:"Taramasalata, house-smoked bottarga",t:["new"],p:1,f:[2,1,3,0],
+ s:"Khubz is simply Arabic for bread. It comes with two kinds of fish roe: taramasalata, the whipped Greek dip, and bottarga, cured roe that the kitchen smokes itself.",
+ b:"A newer dish. I found no reviews of it yet."},
+{id:"mack",n:"Mackerel Toast",c:24,d:"Seeded sourdough, citrus marmalade, sesame butter",t:[],p:0,f:[1,2,2,0],
+ s:"Oily fish against bitter-sweet citrus and nutty sesame.",b:"Popular on Yelp and with recent diners."},
+{id:"xpita",n:"Extra Pita",c:6,d:"For the sauces",t:["veg","vgn","new"],p:1,f:[1,0,0,0],
+ s:"The trout and branzino come with sauces and no starch.",b:"One blogger wished he had ordered bread with the trout."},
+["Vegetables"],
+{id:"caul",n:"Wood-Fired Cauliflower",c:24,d:"Littleneck clams, Calabrian chili, Parmigiano",t:[],p:1,f:[3,1,2,2],
+ s:"Not vegetarian: it is dressed like a plate of clam pasta.",
+ b:"One blogger praised the smoky, caramelised cauliflower in an earlier version."},
+{id:"mush",n:"Maitake & Yellow Oyster Mushrooms",c:28,d:"Smoked labne, habanero and plum mignonette",t:["veg","vgr"],p:1,f:[3,2,2,2],
+ s:"The vegetable plate that gets the full fire treatment. Vegan on request.",
+ b:"A newer dish. I found no reviews of it yet."},
+{id:"gem",n:"Grilled Little Gem",c:21,d:"Lovage, dill, chive, cherry, fennel, pistachio dukkah",t:["veg","vgn"],p:1,f:[1,2,1,0],
+ s:"A charred lettuce salad. Dukkah is an Egyptian mix of crushed nuts, seeds and spice.",
+ b:"The little gem salad has fans on Yelp."},
+{id:"turn",n:"Turnips & Spring Peas",c:21,d:"Anchovy vinaigrette, smoked gigantes, crispy buckwheat",t:[],p:0,f:[1,2,1,0],
+ s:"Gigantes are the giant white beans of Greece.",
+ b:"No reviews found for this version."},
+{id:"cuke",n:"Cucumbers & Sungolds",c:21,d:"Grilled stone fruit, tomato water, basil, goat cheese, honey croutons",t:["veg","vgr"],p:0,f:[1,2,1,0],
+ s:"Vegan on request.",
+ b:"No reviews found for this version."},
+{id:"crud",n:"Crudité",c:8,d:"Raw vegetables",t:["veg","vgn","new"],p:0,f:[0,0,0,0],
+ s:"Something crisp for the dips.",b:"Useful with the hummus."},
+["From the sea · Josper mangal"],
+{id:"cod",n:"Black Cod",c:33,d:"Miso beurre blanc, morel mushrooms",t:["fav"],p:2,f:[2,0,3,0],
+ s:"Cooked on the open mangal grill. The Japanese thread in the menu.",
+ b:"Michelin says it does not miss a beat. One blogger said it held its own against Nobu's. Regulars say to ask for the off-menu collar."},
+{id:"sword",n:"Swordfish Belly Skewer",c:29,d:"Matbucha, labne, house za'atar",t:[],p:1,f:[3,1,2,1],
+ s:"Belly is the fattiest cut of the swordfish, so it stays juicy over high heat. Matbucha is a Moroccan salad of slow-cooked tomato and pepper.",
+ b:"Named by several diners."},
+{id:"octo",n:"Octopus",c:26,d:"Smoked shallot, snow peas, freekeh",t:[],p:1,f:[3,1,1,0],
+ s:"Freekeh is green wheat that is roasted over fire, so the grain is smoky too.",
+ b:"One blogger's favourite: smoky and perfectly cooked."},
+{id:"prawn",n:"Prawns",c:26,d:"Honey habanero, pineapple pico de gallo",t:[],p:0,f:[2,2,1,3],
+ s:"The most Mexican plate on the menu.",b:"The Infatuation singles them out."},
+["Large format · Josper oven"],
+{id:"trout",n:"Whole Butterflied Trout",c:48,d:"Pil pil, harissa, chermoula",t:["aged","fav"],p:1,f:[3,1,2,2],
+ s:"Aged four days, split open and crisped in the oven. The red-and-green dressing echoes a famous grilled fish from Mexico City.",
+ b:"The Infatuation's standout, with skin it compares to a kettle chip. It says to order more than one for a group."},
+{id:"bran",n:"Whole Bone-In Branzino",c:72,d:"Rosemary, salmoriglio, market salad",t:["aged","fav"],p:1,f:[3,2,1,0],
+ s:"Aged four or five days, then cooked on a rack beside the charcoal. Salmoriglio is the Sicilian sauce of lemon, olive oil and oregano.",
+ b:"Brooklyn Magazine's showstopper and Resy's pick for groups. Ask for help taking it off the bone."},
+{id:"lamb",n:"Lamb",c:49,d:"Laffa bread, tahini, amba, shifka, schug",t:["meat","fav"],p:1,f:[2,2,3,2],
+ s:"The one dish that eats like Tel Aviv street food: meat, flatbread and a row of sauces to build your own bite.",
+ b:"Several reviewers call it a must, including ones who came for the fish."},
+{id:"chick",n:"Half Chicken",c:42,d:"Green garlic, parsley, anchovy, orange",t:["meat"],p:0,f:[2,2,2,0],
+ s:"For anyone at the table who does not eat fish.",b:"One blogger watched them leave the kitchen and wished he had ordered one."},
+["Desserts · from reviews, prices not posted"],
+{id:"cheese",n:"Camembert Cheesecake",c:0,d:"Whey caramel",t:["veg","fav"],p:0,f:[0,0,3,0],
+ s:"Savoury cheese in a sweet course.",b:"The dessert that diners say they wish they had ordered."},
+{id:"choc",n:"Chocolate Cake",c:0,d:"Whipped mascarpone, olive oil",t:["veg"],p:0,f:[0,0,3,0],
+ s:"Dense and nearly flourless.",b:"One reviewer's favourite dish of the night."},
+{id:"bak",n:"Baklava Sundae",c:0,d:"Ice cream with baklava",t:["veg"],p:0,f:[0,0,3,0],
+ s:"The playful one.",b:"A split verdict: a must for one diner, a regret for another."}
+];
+const TERMS=[
+["(DA) Dry-aged","technique","Fish hung in a cold, dry cabinet for days. It loses water, so the flesh firms up and the taste deepens."],
+["Josper","equipment","A Catalan maker of charcoal grills and ovens since 1969. The oven gives a hard char and keeps the inside moist."],
+["Mangal","equipment","The open charcoal grill of the Middle East. In Israel a mangal is also the cookout itself."],
+["Za'atar","herbal, tart, nutty","A wild herb close to thyme and oregano, mixed with sumac and sesame."],
+["Schug","hot, grassy","A Yemenite green chili paste with cilantro, garlic, cardamom and cumin."],
+["Shifka","sour, sharp heat","Small pickled hot peppers. Standard beside hummus in Israel."],
+["Amba","sour, funky, fruity","A pickled mango sauce with fenugreek and turmeric. Iraqi Jewish by way of India."],
+["Harissa","smoky heat","A North African red chili paste with garlic, caraway and coriander."],
+["Chermoula","bright, herbal","A Moroccan marinade of cilantro, parsley, garlic, cumin and lemon. Made for fish."],
+["Pil pil","silky, garlicky","A Basque sauce. Olive oil and garlic are swirled with the fish's own gelatin until they thicken."],
+["Matbucha","sweet, cooked-down","A Moroccan salad of tomatoes and peppers simmered for hours."],
+["Labne","tangy, creamy","Yogurt strained until it is as thick as soft cheese. Here it is smoked."],
+["Tahini","nutty, bitter-sweet","Ground sesame paste, thinned with lemon and water."],
+["'Nduja","spicy, rich","A soft, spreadable chili salami from Calabria. Here it is made with monkfish liver, not pork."],
+["Tonnato","savoury, creamy","A sauce from northern Italy made of tuna, anchovy and capers blended smooth."],
+["Salmoriglio","lemony, herbal","A Sicilian dressing of lemon, olive oil, garlic and oregano."],
+["Taramasalata","salty, creamy","A Greek dip of cured fish roe whipped with oil and lemon."],
+["Bottarga","briny, intense","Salted, pressed fish roe, grated like cheese. The kitchen smokes its own."],
+["Dashi","deep, savoury","Japanese stock made from kelp and dried bonito."],
+["Dukkah","crunchy, toasty","An Egyptian mix of crushed nuts, seeds and spices."],
+["Freekeh","smoky, chewy","Young green wheat that is roasted over fire."],
+["Khubz","bread","The Arabic word for bread. Here a sesame flatbread from the wood fire."],
+["Laffa","chewy, charred","A large Iraqi-style flatbread, thicker than pita."],
+["Hiramasa","clean, buttery","Yellowtail kingfish. Firmer and leaner than tuna belly."],
+["Finger lime","sharp, popping","An Australian citrus whose pulp comes in small beads, like caviar."],
+["Sal de gusano","salty, smoky, earthy","Oaxacan salt ground with chili and toasted agave worms. The classic partner to mezcal."],
+["Gazoz","fizzy, fruity","Israeli soda-fountain drink of sparkling water over fruit and herbs. This one is fermented in house."]
+];
+const DRINKS=[
+["Poseidon","martini · smoked piquillo gin, anchovy vermouth, gilda","Poseidon is the Greek god of the sea, and the drink is all brine. A gilda is the Basque bar snack of anchovy, olive and pepper on a pick."],
+["Xitomatl","martini · gin, tomato, basil, coriander","Xitomatl is the Aztec word for tomato. Mexicans still say jitomate."],
+["Mayahuel","martini · bay leaf and black pepper mezcal, vermut blanco, honey","Mayahuel is the Aztec goddess of the agave plant, which mezcal is made from. One blogger's favourite drink here."],
+["Chantico","rye, lamb, anchovy, rosemary, applewood","Chantico is the Aztec goddess of the hearth fire. The whiskey is washed with lamb fat from the grill."],
+["Iara","cachaça, mint, coconut, melon, green tea, gentian root","Iara is the river mermaid of Brazilian folklore, who sings men into the water. Cachaça is Brazil's sugarcane spirit."],
+["Aicha Qandisha No. 2","gin, strawberry, harissa, lemon, egg white","Aicha Qandisha is a spirit of Moroccan folklore: beautiful and dangerous, like strawberry with harissa."],
+["La Cigua","mezcal and tequila, serrano, cucumber, chipotle","Probably the ciguapa, a wild woman of Dominican folklore who lives in the mountains."],
+["Mara Cuya No. 2","tequila, lime, passionfruit, sal de gusano","A pun. Maracuyá is Spanish for passionfruit."],
+["Mezcamaica","mezcal milk punch, hibiscus, grapefruit, lime","Mezcal plus jamaica, the Mexican name for hibiscus."],
+["House Negroni","Neversink gin, Campari, Antica Torino","No myth here. The gin is from New York."],
+["Kali · zero proof","hibiscus, lemon, habanero, egg white","Kali is the Hindu goddess whose flower is the red hibiscus. $14."],
+["Kappa · zero proof","cucumber, lime, serrano","A kappa is a river imp of Japanese folklore that loves cucumbers. The cucumber sushi roll is named for it. $14."]
+];
+const items=D.filter(x=>!Array.isArray(x)),KEY="theodora-order-v2",L={veg:"Vegetarian",meat:"Meat",fav:"Most praised",aged:"Dry-aged",vgn:"Vegan",vgr:"Vegan on request"},FL=["Smoke","Acid","Richness","Heat"];
+let q={},filter="all",open={},topen={};
+const pick=()=>Object.fromEntries(items.map(i=>[i.id,i.p]));
+function load(d){q=pick();try{const s=(d&&d.q)||JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const i of items)if(Number.isInteger(s[i.id]))q[i.id]=s[i.id]}catch(e){}render();side()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(q))}catch(e){}}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const meters=f=>`<div class="meters">${f.map((v,i)=>`<div class="meter">${FL[i]}<div class="bar">${[1,2,3].map(k=>`<i${k<=v?' class="f"':""}></i>`).join("")}</div></div>`).join("")}</div>`;
+function render(){
+  let h="",pending="";
+  for(const x of D){
+    if(Array.isArray(x)){pending=x[0];continue}
+    if(filter!=="all"&&!x.t.includes(filter))continue;
+    if(pending){h+=`<div class="group">${pending}</div>`;pending=""}
+    const n=q[x.id]||0;
+    h+=`<div class="dish${n?" on":""}"><div class="row">
+    <button class="info" data-open="${x.id}" aria-expanded="${!!open[x.id]}"><span class="name">${esc(x.n)}${x.c?` <span class="price">$${x.c}</span>`:""}</span><span class="desc">${esc(x.d)}</span>
+    <span class="tags">${x.t.filter(t=>L[t]&&!(t==="veg"&&(x.t.includes("vgn")||x.t.includes("vgr")))).map(t=>`<span class="tag ${t}">${L[t]}</span>`).join("")}</span></button>
+    <div class="qty"><button data-dec="${x.id}" aria-label="Remove one ${esc(x.n)}">−</button><span>${n}</span><button data-inc="${x.id}" aria-label="Add one ${esc(x.n)}">+</button></div></div>
+    ${open[x.id]?`<div class="more"><p><b>What it is.</b> ${esc(x.s)}</p>${meters(x.f)}<p><b>Word is.</b> ${esc(x.b)}</p></div>`:""}</div>`;
+  }
+  document.getElementById("menu").innerHTML=h;
+  const total=items.reduce((a,i)=>a+(q[i.id]||0),0);
+  const cost=items.reduce((a,i)=>a+(q[i.id]||0)*i.c,0);
+  const verdict=total<13?"Light for six.":total<=20?"About right for six.":"A lot for six.";
+  document.getElementById("count").innerHTML=`<b>${total} plates · $${cost}</b>${verdict} About $${Math.round(cost/6)} each before drinks, tax and tip.`;
+  document.getElementById("lines").innerHTML=items.filter(i=>q[i.id]).map(i=>`<li>${q[i.id]} × ${esc(i.n)}</li>`).join("")||"<li>Nothing chosen yet.</li>";
+}
+function side(){
+  document.getElementById("terms").innerHTML=TERMS.map((t,i)=>`<div class="term"><button data-t="${i}" aria-expanded="${!!topen[i]}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button>${topen[i]?`<p>${esc(t[2])}</p>`:""}</div>`).join("");
+  document.getElementById("drinks").innerHTML=DRINKS.map((t,i)=>{const k="d"+i;return`<div class="term"><button data-t="${k}" aria-expanded="${!!topen[k]}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button>${topen[k]?`<p>${esc(t[2])}</p>`:""}</div>`}).join("");
+}
+document.getElementById("decode").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;topen[b.dataset.t]=!topen[b.dataset.t];side()});
+document.getElementById("menu").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.open){open[d.open]=!open[d.open]}
+  else if(d.inc){q[d.inc]=Math.min(9,(q[d.inc]||0)+1);save()}
+  else if(d.dec){q[d.dec]=Math.max(0,(q[d.dec]||0)-1);save()}
+  render();
+});
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
+  for(const x of e.currentTarget.children)x.setAttribute("aria-pressed",x===b);render();
+});
+document.querySelector("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x===b);
+  for(const s of ["order","why","decode","know"])document.getElementById(s).hidden=s!==b.dataset.tab;
+  window.scrollTo({top:document.querySelector("nav").offsetTop});
+});
+document.getElementById("reset").onclick=()=>{q=pick();save();render()};
+document.getElementById("copy").onclick=async e=>{
+  const txt="My picks for Theodora: "+(items.filter(i=>q[i.id]).map(i=>`${q[i.id]}× ${i.n}`).join(", ")||"nothing yet")+` ($${items.reduce((a,i)=>a+(q[i.id]||0)*i.c,0)} for the table)`;
+  try{await navigator.clipboard.writeText(txt);e.target.textContent="Copied. Paste in chat"}catch(err){document.getElementById("list").hidden=false;e.target.textContent="Copy from list"}
+  setTimeout(()=>{e.target.textContent="Copy my picks"},2500);
+};
+document.getElementById("show").onclick=()=>{document.getElementById("list").hidden=false};
+document.getElementById("close").onclick=()=>{document.getElementById("list").hidden=true};
+window.claude?.hot?.snapshot(()=>({q}));
+window.claude?.hot?.ready?window.claude.hot.ready(load):load(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
