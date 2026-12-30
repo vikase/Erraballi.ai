@@ -342,11 +342,14 @@ section[hidden]{display:none}
 .term{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
 .term button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .term b{font-family:var(--disp);font-size:16.5px}.term span{font-size:13px;color:var(--mute)}
-.term p{margin:0;padding:0 14px 12px;font-size:14.5px}
+.term p{margin:0;padding:0 14px 10px;font-size:14.5px}
+.found{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 14px 12px;font-size:13px;color:var(--mute)}
+.found button,.found em{width:auto;font-style:normal;font-size:13px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:inline-block}
+.found button{border-color:var(--accent);color:var(--accent);font-weight:600}
 </style>
 <section id="decode" hidden>
   <h2 class="sec-h">Menu decoder</h2>
-  <p class="sub">Tap a word to see what it is and how it tastes.</p>
+  <p class="sub">Tap a word to see what it is, how it tastes and which dishes it is in. Tap a dish to jump to it.</p>
   <div id="terms"></div>
   <h2 class="sec-h">The drinks are named for gods and spirits</h2>
   <p class="sub">Each name is a myth or a pun tied to what is in the glass. All cocktails are $20.</p>
@@ -501,33 +504,39 @@ const D=[
  s:"The playful one.",b:"A split verdict: a must for one diner, a regret for another."}
 ];
 const TERMS=[
-["(DA) Dry-aged","technique","Fish hung in a cold, dry cabinet for days. It loses water, so the flesh firms up and the taste deepens."],
-["Josper","equipment","A Catalan maker of charcoal grills and ovens since 1969. The oven gives a hard char and keeps the inside moist."],
-["Mangal","equipment","The open charcoal grill of the Middle East. In Israel a mangal is also the cookout itself."],
-["Za'atar","herbal, tart, nutty","A wild herb close to thyme and oregano, mixed with sumac and sesame."],
-["Schug","hot, grassy","A Yemenite green chili paste with cilantro, garlic, cardamom and cumin."],
-["Shifka","sour, sharp heat","Small pickled hot peppers. Standard beside hummus in Israel."],
-["Amba","sour, funky, fruity","A pickled mango sauce with fenugreek and turmeric. Iraqi Jewish by way of India."],
-["Harissa","smoky heat","A North African red chili paste with garlic, caraway and coriander."],
-["Chermoula","bright, herbal","A Moroccan marinade of cilantro, parsley, garlic, cumin and lemon. Made for fish."],
-["Pil pil","silky, garlicky","A Basque sauce. Olive oil and garlic are swirled with the fish's own gelatin until they thicken."],
-["Matbucha","sweet, cooked-down","A Moroccan salad of tomatoes and peppers simmered for hours."],
-["Labne","tangy, creamy","Yogurt strained until it is as thick as soft cheese. Here it is smoked."],
-["Tahini","nutty, bitter-sweet","Ground sesame paste, thinned with lemon and water."],
-["'Nduja","spicy, rich","A soft, spreadable chili salami from Calabria. Here it is made with monkfish liver, not pork."],
-["Tonnato","savoury, creamy","A sauce from northern Italy made of tuna, anchovy and capers blended smooth."],
-["Salmoriglio","lemony, herbal","A Sicilian dressing of lemon, olive oil, garlic and oregano."],
-["Taramasalata","salty, creamy","A Greek dip of cured fish roe whipped with oil and lemon."],
-["Bottarga","briny, intense","Salted, pressed fish roe, grated like cheese. The kitchen smokes its own."],
-["Dashi","deep, savoury","Japanese stock made from kelp and dried bonito."],
-["Dukkah","crunchy, toasty","An Egyptian mix of crushed nuts, seeds and spices."],
-["Freekeh","smoky, chewy","Young green wheat that is roasted over fire."],
-["Khubz","bread","The Arabic word for bread. Here a sesame flatbread from the wood fire."],
-["Laffa","chewy, charred","A large Iraqi-style flatbread, thicker than pita."],
-["Hiramasa","clean, buttery","Yellowtail kingfish. Firmer and leaner than tuna belly."],
-["Finger lime","sharp, popping","An Australian citrus whose pulp comes in small beads, like caviar."],
-["Sal de gusano","salty, smoky, earthy","Oaxacan salt ground with chili and toasted agave worms. The classic partner to mezcal."],
-["Gazoz","fizzy, fruity","Israeli soda-fountain drink of sparkling water over fruit and herbs. This one is fermented in house."]
+["(DA) Dry-aged","technique","Fish hung in a cold, dry cabinet for days. It loses water, so the flesh firms up and the taste deepens.",["hira", "cev", "trout", "bran"]],
+["Josper","equipment","A Catalan maker of charcoal grills and ovens since 1969. The oven gives a hard char and keeps the inside moist.",["trout", "bran", "lamb", "chick"]],
+["Mangal","equipment","The open charcoal grill of the Middle East. In Israel a mangal is also the cookout itself.",["octo", "cod", "prawn", "sword"]],
+["Za'atar","herbal, tart, nutty","A wild herb close to thyme and oregano, mixed with sumac and sesame.",["sword"]],
+["Schug","hot, grassy","A Yemenite green chili paste with cilantro, garlic, cardamom and cumin.",["lamb"]],
+["Shifka","sour, sharp heat","Small pickled hot peppers. Standard beside hummus in Israel.",["pita", "lamb"]],
+["Amba","sour, funky, fruity","A pickled mango sauce with fenugreek and turmeric. Iraqi Jewish by way of India.",["lamb"]],
+["Harissa","smoky heat","A North African red chili paste with garlic, caraway and coriander.",["trout", "~Aicha Qandisha No. 2 cocktail"]],
+["Chermoula","bright, herbal","A Moroccan marinade of cilantro, parsley, garlic, cumin and lemon. Made for fish.",["trout"]],
+["Pil pil","silky, garlicky","A Basque sauce. Olive oil and garlic are swirled with the fish's own gelatin until they thicken.",["trout"]],
+["Matbucha","sweet, cooked-down","A Moroccan salad of tomatoes and peppers simmered for hours.",["sword"]],
+["Labne","tangy, creamy","Yogurt strained until it is as thick as soft cheese. Here it is smoked.",["sword", "mush"]],
+["Tahini","nutty, bitter-sweet","Ground sesame paste, thinned with lemon and water.",["pita", "lamb"]],
+["'Nduja","spicy, rich","A soft, spreadable chili salami from Calabria. Here it is made with monkfish liver, not pork.",["hum"]],
+["Tonnato","savoury, creamy","A sauce from northern Italy made of tuna, anchovy and capers blended smooth.",["tuna"]],
+["Salmoriglio","lemony, herbal","A Sicilian dressing of lemon, olive oil, garlic and oregano.",["bran"]],
+["Taramasalata","salty, creamy","A Greek dip of cured fish roe whipped with oil and lemon.",["khubz"]],
+["Bottarga","briny, intense","Salted, pressed fish roe, grated like cheese. The kitchen smokes its own.",["khubz"]],
+["Dashi","deep, savoury","Japanese stock made from kelp and dried bonito.",["hira"]],
+["Dukkah","crunchy, toasty","An Egyptian mix of crushed nuts, seeds and spices.",["gem"]],
+["Freekeh","smoky, chewy","Young green wheat that is roasted over fire.",["octo"]],
+["Khubz","bread","The Arabic word for bread. Here a sesame flatbread from the wood fire.",["khubz"]],
+["Laffa","chewy, charred","A large Iraqi-style flatbread, thicker than pita.",["laffa", "lamb"]],
+["Hiramasa","clean, buttery","Yellowtail kingfish. Firmer and leaner than tuna belly.",["hira"]],
+["Finger lime","sharp, popping","An Australian citrus whose pulp comes in small beads, like caviar.",["hira"]],
+["Sal de gusano","salty, smoky, earthy","Oaxacan salt ground with chili and toasted agave worms. The classic partner to mezcal.",["~Mara Cuya No. 2 cocktail", "~Bala (zero proof)"]],
+["Gazoz","fizzy, fruity","Israeli soda-fountain drink of sparkling water over fruit and herbs. This one is fermented in house.",["~Cherry & Shishito Pepper Gazoz"]],
+["Gigantes","creamy, mild","Giant white beans from Greece. Here they are smoked.",["turn"]],
+["Beurre blanc","buttery, tangy","A French sauce of butter whisked into reduced wine. Here it is flavored with miso.",["cod"]],
+["Lavash","crisp, neutral","A thin Armenian flatbread. Here it is baked crisp and used as a base.",["tuna"]],
+["Pico de gallo","fresh, sharp","A Mexican salsa of chopped raw fruit or tomato, onion, chili and lime. Here it is made with pineapple.",["prawn"]],
+["Mignonette","sharp, peppery","A French vinegar and shallot dressing, usually for oysters. Here it is made with habanero and plum.",["mush"]],
+["Calabrian chili","fruity heat","A small red chili from southern Italy, usually packed in oil.",["caul"]]
 ];
 const DRINKS=[
 ["Poseidon","martini · smoked piquillo gin, anchovy vermouth, gilda","Poseidon is the Greek god of the sea, and the drink is all brine. A gilda is the Basque bar snack of anchovy, olive and pepper on a pick."],
@@ -557,7 +566,7 @@ function render(){
     if(filter!=="all"&&!x.t.includes(filter))continue;
     if(pending){h+=`<div class="group">${pending}</div>`;pending=""}
     const n=q[x.id]||0;
-    h+=`<div class="dish${n?" on":""}"><div class="row">
+    h+=`<div class="dish${n?" on":""}" id="d-${x.id}"><div class="row">
     <button class="info" data-open="${x.id}" aria-expanded="${!!open[x.id]}"><span class="name">${esc(x.n)}${x.c?` <span class="price">$${x.c}</span>`:""}</span><span class="desc">${esc(x.d)}</span>
     <span class="tags">${x.t.filter(t=>L[t]&&!(t==="veg"&&(x.t.includes("vgn")||x.t.includes("vgr")))).map(t=>`<span class="tag ${t}">${L[t]}</span>`).join("")}</span></button>
     <div class="qty"><button data-dec="${x.id}" aria-label="Remove one ${esc(x.n)}">−</button><span>${n}</span><button data-inc="${x.id}" aria-label="Add one ${esc(x.n)}">+</button></div></div>
@@ -571,10 +580,18 @@ function render(){
   document.getElementById("lines").innerHTML=items.filter(i=>q[i.id]).map(i=>`<li>${q[i.id]} × ${esc(i.n)}</li>`).join("")||"<li>Nothing chosen yet.</li>";
 }
 function side(){
-  document.getElementById("terms").innerHTML=TERMS.map((t,i)=>`<div class="term"><button data-t="${i}" aria-expanded="${!!topen[i]}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button>${topen[i]?`<p>${esc(t[2])}</p>`:""}</div>`).join("");
+  const found=a=>`<div class="found">Found in: ${a.map(x=>{if(x[0]==="~")return`<em>${esc(x.slice(1))}</em>`;const d=items.find(i=>i.id===x);return`<button data-go="${x}">${esc(d.n)}${d.c?" $"+d.c:""}</button>`}).join("")}</div>`;
+  document.getElementById("terms").innerHTML=TERMS.map((t,i)=>`<div class="term"><button data-t="${i}" aria-expanded="${!!topen[i]}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button>${topen[i]?`<p>${esc(t[2])}</p>${found(t[3])}`:""}</div>`).join("");
   document.getElementById("drinks").innerHTML=DRINKS.map((t,i)=>{const k="d"+i;return`<div class="term"><button data-t="${k}" aria-expanded="${!!topen[k]}"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></button>${topen[k]?`<p>${esc(t[2])}</p>`:""}</div>`}).join("");
 }
-document.getElementById("decode").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;topen[b.dataset.t]=!topen[b.dataset.t];side()});
+function go(id){
+  filter="all";for(const x of document.getElementById("filters").children)x.setAttribute("aria-pressed",x.dataset.f==="all");
+  open[id]=true;render();
+  for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x.dataset.tab==="order");
+  for(const k of ["order","why","people","hood","decode","know"])document.getElementById(k).hidden=k!=="order";
+  const el=document.getElementById("d-"+id);if(el){const y=el.getBoundingClientRect().top+window.scrollY-70;window.scrollTo({top:y})}
+}
+document.getElementById("decode").addEventListener("click",e=>{const g=e.target.closest("button[data-go]");if(g){go(g.dataset.go);return}const b=e.target.closest("button[data-t]");if(!b)return;topen[b.dataset.t]=!topen[b.dataset.t];side()});
 document.getElementById("menu").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const d=b.dataset;
