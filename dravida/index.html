@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drāvida table guide: sample concept</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A sample table guide concept for Drāvida, built by Vikas Erraballi. Not an official Drāvida page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: phone-first single column, sticky tab bar, sticky order tray at the bottom */
+:root{--bg:#eef1ea;--card:#fbfcf8;--ink:#12302e;--mute:#57706c;--line:#cfd8cf;--accent:#b3175f;--gold:#b97a00;--chip:#e2e8de;
+--disp:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e2221;--card:#163231;--ink:#e9f0e6;--mute:#9db5ae;--line:#2a4a47;--accent:#ff7fb4;--gold:#f0b63c;--chip:#20413f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e2221;--card:#163231;--ink:#e9f0e6;--mute:#9db5ae;--line:#2a4a47;--accent:#ff7fb4;--gold:#f0b63c;--chip:#20413f}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);padding-bottom:96px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15}
+a{color:var(--accent)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.concept{background:var(--gold);color:#1b1400;font-size:13.5px;padding:8px 0}.concept a{color:#1b1400;font-weight:600}
+header{padding:22px 0 12px}
+.eyebrow{font-size:13px;color:var(--mute);letter-spacing:.04em}
+h1{font-size:38px;font-weight:700;margin:2px 0 6px}
+.lede{color:var(--mute);margin:0}
+.tonight{margin:14px 0 4px;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 16px}
+.tonight b{font-family:var(--disp);font-size:19px;display:block}
+.tonight p{margin:4px 0 0;font-size:14.5px;opacity:.9}
+</style>
+<div class="concept" role="note"><div class="wrap">Sample concept for Chef Aarthi Sampath. Not an official Drāvida page. Built from public sources by <a href="https://erraballi.ai/">erraballi.ai</a>.</div></div>
+<div class="wrap">
+<header>
+  <div class="eyebrow">211 1st Ave at 13th St · East Village</div>
+  <h1>Drāvida</h1>
+  <p class="lede">Chef Aarthi Sampath's menu follows Indian and South Asian food to the places migration took it: Trinidad, Durban, Guyana, Goa, Bhutan and further.</p>
+  <div class="tonight">
+    <b>A guide for your table</b>
+    <p>Build a shared order, read where each dish comes from, and show the list to your server. This sample is set for a table of five.</p>
+  </div>
+</header>
+</div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 6px;font-weight:600;font-size:14.5px}
+nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section[hidden]{display:none}
+.sec-h{font-size:22px;margin:22px 0 4px}.sub{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+</style>
+<nav><div class="wrap" role="tablist">
+  <button role="tab" data-tab="order" aria-selected="true">Order</button>
+  <button role="tab" data-tab="story" aria-selected="false">Story</button>
+  <button role="tab" data-tab="know" aria-selected="false">Know first</button>
+</div></nav>
+
+<style>
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.filters button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-size:14px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{font-family:var(--disp);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:18px 0 8px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.dish.on{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:12px 12px 10px 14px}
+.info{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}
+.name{font-family:var(--disp);font-weight:700;font-size:17px;display:block}
+.origin{font-size:13px;color:var(--mute);display:block}
+.desc{font-size:14.5px;display:block;margin-top:2px}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:12px;background:var(--chip);border-radius:6px;padding:1px 7px}
+.tag.fav{background:var(--gold);color:#1b1400}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.qty span{min-width:18px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.more{border-top:1px dashed var(--line);padding:10px 14px 12px;font-size:14.5px}
+.more p{margin:0 0 6px}.more p:last-child{margin:0}.more b{color:var(--gold)}
+.hint{font-size:13px;color:var(--mute);margin:10px 0}
+</style>
+<div class="wrap">
+<section id="order">
+  <h2 class="sec-h">Build the order for five</h2>
+  <p class="sub">A starting order is loaded: 14 plates, built from the dishes guests and reviewers name most. Tap a dish for its story. Use + and − to change it.</p>
+  <div class="filters" id="filters">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="fav" aria-pressed="false">Most praised</button>
+    <button data-f="veg" aria-pressed="false">Vegetarian</button>
+    <button data-f="sea" aria-pressed="false">Seafood</button>
+    <button data-f="meat" aria-pressed="false">Meat</button>
+  </div>
+  <div id="menu"></div>
+  <p class="hint">To drink: the house lassi and the "adult soda fizzies" (Orange Cream, Kola, Lime Cordial). Any cocktail can be made without alcohol.</p>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.card ul{margin:0;padding-left:18px}.card li{margin-bottom:5px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}.tl span{font-family:var(--disp);font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.score div{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.score b{font-family:var(--disp);font-size:20px;display:block}
+.src{font-size:13.5px;color:var(--mute)}
+</style>
+<section id="story" hidden>
+  <h2 class="sec-h">The chef and the idea</h2>
+  <p class="sub">Aarthi Sampath is chef and owner. This is her first restaurant.</p>
+  <div class="card">
+    <h3>Aarthi Sampath</h3>
+    <ul class="tl">
+      <li><span>Mumbai</span><div>Grew up there and trained with Taj Hotels, then went to culinary school in Rhode Island.</div></li>
+      <li><span>2013</span><div>Moved to New York to cook at Junoon. Later The Breslin under April Bloomfield, the Rainbow Room and Chinese Tuxedo.</div></li>
+      <li><span>2016</span><div>Won <i>Chopped</i> on Food Network.</div></li>
+      <li><span>2018</span><div>Beat Bobby Flay with her chicken biryani. It appears at Drāvida only at select times. She also won <i>Guy's Grocery Games</i>.</div></li>
+      <li><span>2018–19</span><div>Drafted the Drāvida concept. Investors called it too unusual or asked her to change it. She did not.</div></li>
+      <li><span>2026</span><div>Opened May 21. She credits a partnership with the meal-delivery company CookUnity for helping her get the restaurant.</div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>The name</h3>
+    <p>"Dravida" names South India, its people, and the Dravidian language family: about 70 languages spoken by more than a quarter of a billion people. Tamil, Telugu, Kannada and Malayalam are the four largest.</p>
+    <p>The menu goes well past South India. Each dish is labelled with the country where that branch of the diaspora cooked it.</p>
+  </div>
+  <div class="card">
+    <h3>Why the food looks like this</h3>
+    <p>From the 1830s to 1917, Britain shipped more than a million indentured Indian workers to sugar colonies: Trinidad, Guyana, Natal in South Africa, Fiji, Mauritius. They cooked with what was there. Scotch bonnet and wiri wiri peppers replaced Indian chilies. Thyme went into curry. Doubles and bunny chow come from that history.</p>
+    <p>Other dishes trace older routes: Portuguese Goa (choriz pão), French Pondicherry (the "puyabaise" is a play on bouillabaisse), the Silk Road (Uyghur kawap), and the Himalaya (momo, ema datshi).</p>
+    <p>Sampath says "authentic" is the wrong question. Her test is honesty about where a dish came from, who taught it, and what changed.</p>
+  </div>
+  <div class="card">
+    <h3>The room</h3>
+    <ul>
+      <li>The space was the pizzeria Luzzo's, empty since 2022. She chose it for the wood-fired ovens, about 100 years old. Much of the menu is cooked in them.</li>
+      <li>Her mother's saris hang framed on the walls.</li>
+      <li>The stone candle holders on each table, carved with Ganesha and dancing Shiva, are a gift from her parents.</li>
+      <li>The coconut-shell chandeliers came from home. The logo is a hand-drawn star anise.</li>
+      <li>Downstairs is Jam &amp; Jaggery, a small low-ABV bar with tea and music. It has been open Fridays and Saturdays.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>What the scores say</h3>
+    <div class="score">
+      <div><b>4.8</b>Resy, first two months</div>
+      <div><b>4.7</b>OpenTable and Google</div>
+      <div><b>4 / 5</b>The Adventurist</div>
+      <div><b>3.5 / 5</b>Desi Food Fix</div>
+    </div>
+    <p style="margin-top:10px">The dishes named most often: the oxtail bunny chow, the Guyanese lamb chops, the doubles, the kofta and the sweet potato.</p>
+  </div>
+</section>
+
+<section id="know" hidden>
+  <h2 class="sec-h">Know before you sit</h2>
+  <p class="sub">House rules from the restaurant's own site.</p>
+  <div class="card"><h3>Money</h3><ul>
+    <li>A 20% gratuity is added to every check.</li>
+    <li>Corkage is $50 a bottle, one bottle per person.</li>
+  </ul></div>
+  <div class="card"><h3>Table and timing</h3><ul>
+    <li>Open Tuesday to Thursday 5–10 pm, Friday and Saturday 4:30–10 pm, Sunday 5–9:30 pm. Closed Monday.</li>
+    <li>Parties of six or fewer order from the regular menu. Seven or more means a banquet menu.</li>
+    <li>Order the blue crab ramen first. Crab supply is limited and the kitchen caps portions.</li>
+    <li>Restrooms are in the basement, down stairs.</li>
+  </ul></div>
+  <div class="card"><h3>Diet</h3><ul>
+    <li>The kitchen uses no seed oils and avoids peanuts.</li>
+    <li>It is not halal, but some halal proteins are available on request.</li>
+    <li>They adapt dishes on request. They once made the ramen from scratch without dairy, ginger or garlic for a guest with religious restrictions.</li>
+    <li>Heat builds slowly. The Guyanese lamb chop is the hottest plate.</li>
+  </ul></div>
+  <div class="card"><h3>Table talk</h3><ul>
+    <li>Ask whether the Chopped-winning chicken biryani is on tonight.</li>
+    <li>Chef Sampath often comes out to tables. Ask her which dish changed most between the place it came from and her kitchen.</li>
+    <li>The Black Forest cake is the Indian birthday-bakery version. She learned only later that it is German.</li>
+  </ul></div>
+  <div class="card"><h3>For Chef Sampath: what this could become</h3>
+    <p>This page is a sample. It was assembled in one evening from your public menu and published interviews. A real version would be built around what you want a guest to feel and do. Some directions:</p>
+    <ul>
+      <li>A QR code at the table or in the Resy confirmation, so guests arrive knowing the stories.</li>
+      <li>Your own words and photos for each dish, with prices and tonight's specials.</li>
+      <li>Starting orders by party size and by diet, set by you.</li>
+      <li>A separate page for Jam &amp; Jaggery and for private dining enquiries.</li>
+      <li>Menu changes made by your team in minutes, with no developer.</li>
+    </ul>
+    <p>Vikas Erraballi · <a href="mailto:vikas@erraballi.org">vikas@erraballi.org</a></p>
+  </div>
+  <div class="card src"><h3 style="color:var(--ink)">Sources</h3>
+    <p>Menu and rules: <a href="https://dravidanyc.com/">dravidanyc.com</a>. Reporting and reviews: <a href="https://blog.resy.com/2026/06/dravida-nyc/">Resy</a>, <a href="https://evgrieve.com/search/label/Dr%C4%81vida%20Indian%20Diaspora">EV Grieve</a>, <a href="https://www.amny.com/news/food-network-aarthi-sampath-dravida-east-village/">amNY</a>, <a href="https://secretnyc.co/food-network-chef-aarthi-sampath-interview-new-indian-restaurant-dravida/">Secret NYC</a>, <a href="https://homegrown.co.in/homegrown-explore/drvidas-chef-aarthi-sampath-on-making-food-shaped-by-memory-cultural-exchange">Homegrown</a>, <a href="https://www.theadventuristmagazine.com/city-guides/northeast/new-york/review-dravida-restaurant-chef-aarthi-sampath">The Adventurist</a>, <a href="https://www.desifoodfix.com/reviews/dravida-east-village-nyc-review">Desi Food Fix</a>, <a href="https://thebridgem.com/dravidnyc-7-must-order-dishes/">The Bridge</a>, <a href="https://www.tripadvisor.com/Restaurant_Review-g60763-d34507935-Reviews-Dravida-New_York_City_New_York.html">Tripadvisor</a>.</p>
+    <p>The menu was read from the restaurant's site on Dec 29, 2026 and may change. The starting order is a sample. The wider history of each dish (indenture dates, dish origins) is general background, not from the restaurant.</p>
+  </div>
+</section>
+</div>
+
+<style>
+#tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+#tray .wrap{display:flex;align-items:center;gap:10px}
+#count{flex:1;font-size:14px;line-height:1.3}#count b{font-family:var(--disp);font-size:18px;display:block}
+#tray button{border:1px solid var(--bg);background:transparent;color:var(--bg);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600}
+#list{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:20px 0 40px}
+#list[hidden]{display:none}#list li{padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}
+#list ol{padding-left:0;list-style:none}#list .x{float:right;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
+</style>
+<div id="tray"><div class="wrap">
+  <div id="count"><b>—</b></div>
+  <button id="show">Show waiter list</button>
+  <button id="reset">Reset</button>
+</div></div>
+<div id="list" hidden><div class="wrap">
+  <button class="x" id="close">Close</button>
+  <h2 class="sec-h" style="margin-top:0">Order for the table</h2>
+  <ol id="lines"></ol>
+</div></div>
+
+<script>
+const D=[
+["Snacks"],
+{id:"roti",n:"Khameeri Roti",o:"Persia / Afghanistan",d:"Whole wheat flatbread, cultured butter, Kashmiri chili chutney",t:["veg","fav"],p:2,
+ s:"Khameer means leaven. This is the yeasted bread of Mughal-era cities, baked here in the wood oven after a 48-hour ferment, with butter churned in house.",
+ b:"On nearly every must-order list."},
+{id:"bejo",n:"Deviled Egg Bejo",o:"Myanmar",d:"Crispy shallot and garlic, tamarind, Burmese roasted masala",t:["veg"],p:1,
+ s:"Bejo is a Burmese-Indian street snack sold from carts in Mumbai and Chennai. Indians expelled from Burma in the 1960s brought it back with them.",
+ b:"Resy calls it tangy and spicy. A good first bite with drinks. Contains egg."},
+{id:"choka",n:"Squash Choka",o:"Indo-Caribbean",d:"Fire-roasted honeynut and spaghetti squash, house paneer, pepitas, buttered sourdough",t:["veg"],p:0,
+ s:"Choka is the Trinidadian and Guyanese descendant of Bihari chokha: vegetables roasted over flame, then mashed with garlic and pepper.",
+ b:"A seasonal addition."},
+["Small plates"],
+{id:"doubles",n:"Doubles",o:"Trinidad",d:"Curried chana on fried bara bread, Scotch bonnet sauce, shadow beni chutney",t:["veg","fav"],p:2,
+ s:"Trinidad's street breakfast, first sold in the 1930s by the children of indentured workers. A customer asked for two baras instead of one, and the name stuck. Sampath first ate them at Ali's Roti Shop with a Trinidadian friend and compares them to chole bhature.",
+ b:"The Adventurist says the doubles set the tone for the whole meal. Sampath calls it the dish that best explains the restaurant."},
+{id:"pie",n:"Duck Nihari Hand Pie",o:"Pakistan",d:"Braised duck leg stew in duck-fat pastry",t:["meat","fav"],p:1,
+ s:"Nihari is a slow overnight stew eaten at breakfast in Old Delhi and Lahore. The name comes from nahar, morning. Here it is folded into a pie.",
+ b:"Desi Food Fix says it is rich enough to share."},
+{id:"momo",n:"Lhasa Lamb Momo",o:"Nepal / Tibet",d:"Pasture-raised lamb dumplings, tomato sesame chutney",t:["meat"],p:1,
+ s:"Momos travelled from Tibet with Newar traders and are now everyday street food across Nepal and North India. The tomato-sesame achar is the Nepali signature.",
+ b:"Singled out by amNY."},
+{id:"kofta",n:"Basil Chicken Kofta",o:"House dish",d:"Turmeric root and lemongrass curry, mango cucumber slaw",t:["meat","fav"],p:1,
+ s:"Lemongrass and basil point toward Southeast Asia, where Tamil traders settled centuries ago.",
+ b:"Praised by The Adventurist for the mango against the nutty curry. On The Bridge's top seven."},
+{id:"sidli",n:"Shrimp & Idli",o:"Indonesia – South India",d:"Coriander chili coconut curry, bonito sambal",t:["sea"],p:0,
+ s:"Some food historians argue the steamed, fermented idli reached South India from Indonesia about a thousand years ago. This plate plays on that theory.",
+ b:"Listed as a signature at opening."},
+{id:"vidli",n:"Seasonal Veggie Idli",o:"Indonesia – South India",d:"Buttered idli, podi, vegetable sambar",t:["veg"],p:0,
+ s:"The most straightforwardly South Indian plate on the menu: podi is the dry spice-and-lentil powder, sambar the tamarind lentil stew.",
+ b:"The vegetarian version of the shrimp idli."},
+{id:"pao",n:"Choriz Pão",o:"Portugal / Goa",d:"Goan pork sausage, chili coconut chutney, cabbage salad, Portuguese bread",t:["meat"],p:0,
+ s:"Goa was Portuguese for about 450 years. The Portuguese brought bread baking, vinegar and pork sausage. Choris pão is the Goan street sandwich that came of it.",
+ b:"A newer menu item."},
+{id:"kawap",n:"Uyghur Ribeye Kawap",o:"Northwestern China",d:"Long pepper and timut pepper rub, chili sesame oil, garlic yogurt, pomegranate molasses",t:["meat"],p:0,
+ s:"A nod to the Silk Road spice route. Timut pepper is Nepali: it numbs like Sichuan pepper but tastes of grapefruit.",
+ b:"Sampath talks about the timut pepper in interviews."},
+["Large plates"],
+{id:"bunny",n:"Oxtail Bunny Chow",o:"South Africa",d:"Durban-style oxtail curry, brioche, pickled habanero",t:["meat","fav"],p:1,
+ s:"Born in Durban's Indian community: curry served in a hollowed bread loaf, a meal a worker could carry without a plate. \"Bunny\" probably comes from bania, the merchant caste who sold it. Here brioche stands in for the white loaf.",
+ b:"The most consistently praised plate. Diners describe oxtail falling off the bone with just enough habanero."},
+{id:"lamb",n:"Guyanese Lamb Chop Curry",o:"Guyana",d:"Mango achaar, bhaji greens, coconut rice",t:["meat","fav"],p:1,
+ s:"Guyanese curry is unmistakably Indian but uses wiri wiri pepper, thyme and allspice. Bhaji is the Caribbean word for cooked greens.",
+ b:"Called a must on Tripadvisor. The Adventurist found it the hottest dish on the table. Comes with coconut rice."},
+{id:"ramen",n:"Blue Crab Curry Ramen",o:"House dish",d:"Jumbo lump blue crab, curry butter, green beans, herbs",t:["sea","fav"],p:1,
+ s:"A tribute to Maggi, the instant noodle every Indian child grew up on, crossed with her mother's crab curry.",
+ b:"The dish that went viral. Supply is limited, so order it first."},
+{id:"ema",n:"Sweet Potato & Chilli Ema Datshi",o:"Bhutan",d:"Fire-roasted sweet potato, cheese sauce, roasted peppers, steamed rice",t:["veg","fav"],p:1,
+ s:"Ema datshi, chilies in cheese, is Bhutan's national dish. The sweet potato roasts for close to two hours in the wood oven.",
+ b:"The Adventurist called it the surprise standout. The best vegetarian main by consensus."},
+{id:"mush",n:"Amma's Mushroom Masala",o:"House dish",d:"Wood-fired oyster and shiitake mushrooms, onion tomato curry, cashews",t:["veg"],p:0,
+ s:"Amma means mother. A home-style onion-tomato masala.",
+ b:"Recommended for vegetarians by Desi Food Fix."},
+{id:"fish",n:"Wild Branzino Puyabaise",o:"Indo-French",d:"Clams, coconut rice, leeks, coconut stew",t:["sea"],p:0,
+ s:"Pondicherry (Puducherry) was French until 1954. This is bouillabaisse as a Tamil-French kitchen would make it, with coconut.",
+ b:"amNY's writer called it a standout."},
+{id:"lobster",n:"Schezwan Wood-Fired Maine Lobster",o:"Indo-Chinese",d:"Crispy rice, sweet and spicy sauce",t:["sea"],p:0,
+ s:"Indo-Chinese food began with Hakka immigrants in Kolkata. \"Schezwan\" sauce is an Indian invention that has little to do with Sichuan.",
+ b:"Secret NYC calls it the crowning jewel."},
+{id:"ctm",n:"Wood-Fired Chicken Tikka Masala",o:"Punjab / UK",d:"Ember-roasted tomatoes, chili cheese naan",t:["meat"],p:0,
+ s:"The diaspora's most famous dish. It was most likely invented in Britain, with Glasgow making the loudest claim.",
+ b:"The familiar one, cooked in the wood oven."},
+{id:"vramen",n:"Seasonal Veggie Curry Ramen",o:"House dish",d:"Curry butter, green beans, herbs",t:["veg"],p:0,
+ s:"The same Maggi tribute without the crab.",b:"The vegetarian version of the viral ramen."},
+["Sides"],
+{id:"pori",n:"Broccolini Poriyal",o:"Tamil Nadu",d:"Curry leaf, coconut, mustard tadka",t:["veg"],p:0,s:"Poriyal is the Tamil dry vegetable stir-fry with coconut.",b:"A green to cut the rich plates."},
+{id:"rice",n:"Coconut Rice",o:"",d:"Crispy coconut",t:["veg"],p:0,s:"Already comes with the lamb chops and the branzino.",b:"Add one if you order extra curries."},
+{id:"peri",n:"Peri Peri Yukon Gold Potato",o:"Mozambique / Goa",d:"Jimmy Nardello and Fresno pepper curry",t:["veg"],p:0,s:"Peri peri is the African bird's eye chili the Portuguese carried between Mozambique and Goa.",b:"A newer side."},
+["Desserts"],
+{id:"lav",n:"Tender Coconut Lavariya",o:"Sri Lanka",d:"Lacy rice crepe, tender coconut and jaggery, coconut milk",t:["veg","fav"],p:1,
+ s:"Lavariya is a Sri Lankan teatime sweet: string hoppers wrapped around coconut cooked in jaggery.",b:"Desi Food Fix's dessert pick."},
+{id:"bf",n:"Birthday Black Forest",o:"Germany via India",d:"Coffee chocolate cake, ganache, cherries, vanilla custard",t:["veg","fav"],p:1,
+ s:"Black Forest is the default birthday cake of Indian bakeries. Sampath grew up thinking it was Indian.",b:"On The Bridge's top seven."},
+{id:"sundae",n:"Mango Lassi Fro-Yo Sundae",o:"",d:"Red plum, sesame, dehydrated yogurt",t:["veg"],p:0,s:"The house lassi as a sundae.",b:"A lighter finish."}
+];
+const items=D.filter(x=>!Array.isArray(x)),KEY="dravida-concept-order-v1",L={veg:"Vegetarian",sea:"Seafood",meat:"Meat",fav:"Most praised"};
+let q={},filter="all",open={};
+const pick=()=>Object.fromEntries(items.map(i=>[i.id,i.p]));
+function load(d){q=pick();try{const s=(d&&d.q)||JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const i of items)if(Number.isInteger(s[i.id]))q[i.id]=s[i.id]}catch(e){}render()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(q))}catch(e){}}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  let h="",pending="";
+  for(const x of D){
+    if(Array.isArray(x)){pending=x[0];continue}
+    if(filter!=="all"&&!x.t.includes(filter))continue;
+    if(pending){h+=`<div class="group">${pending}</div>`;pending=""}
+    const n=q[x.id]||0;
+    h+=`<div class="dish${n?" on":""}"><div class="row">
+    <button class="info" data-open="${x.id}" aria-expanded="${!!open[x.id]}"><span class="name">${esc(x.n)}</span>${x.o?`<span class="origin">${esc(x.o)}</span>`:""}<span class="desc">${esc(x.d)}</span>
+    <span class="tags">${x.t.map(t=>`<span class="tag ${t}">${L[t]}</span>`).join("")}</span></button>
+    <div class="qty"><button data-dec="${x.id}" aria-label="Remove one ${esc(x.n)}">−</button><span>${n}</span><button data-inc="${x.id}" aria-label="Add one ${esc(x.n)}">+</button></div></div>
+    ${open[x.id]?`<div class="more"><p><b>Story.</b> ${esc(x.s)}</p><p><b>Word is.</b> ${esc(x.b)}</p></div>`:""}</div>`;
+  }
+  document.getElementById("menu").innerHTML=h;
+  const total=items.reduce((a,i)=>a+(q[i.id]||0),0);
+  const verdict=total<11?"Light for five. Add a large plate.":total<=16?"About right for five.":"A lot for five. Order in two rounds.";
+  document.getElementById("count").innerHTML=`<b>${total} plates</b>${verdict}`;
+  document.getElementById("lines").innerHTML=items.filter(i=>q[i.id]).map(i=>`<li>${q[i.id]} × ${esc(i.n)}</li>`).join("")||"<li>Nothing chosen yet.</li>";
+}
+document.getElementById("menu").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.open){open[d.open]=!open[d.open]}
+  else if(d.inc){q[d.inc]=Math.min(9,(q[d.inc]||0)+1);save()}
+  else if(d.dec){q[d.dec]=Math.max(0,(q[d.dec]||0)-1);save()}
+  render();
+});
+document.getElementById("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;
+  for(const x of e.currentTarget.children)x.setAttribute("aria-pressed",x===b);render();
+});
+document.querySelector("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x===b);
+  for(const s of ["order","story","know"])document.getElementById(s).hidden=s!==b.dataset.tab;
+  window.scrollTo({top:document.querySelector("nav").offsetTop});
+});
+document.getElementById("reset").onclick=()=>{q=pick();save();render()};
+document.getElementById("show").onclick=()=>{document.getElementById("list").hidden=false};
+document.getElementById("close").onclick=()=>{document.getElementById("list").hidden=true};
+window.claude?.hot?.snapshot(()=>({q}));
+window.claude?.hot?.ready?window.claude.hot.ready(load):load(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
