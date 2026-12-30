@@ -48,8 +48,9 @@ h1{font-size:38px;font-weight:700;margin:2px 0 6px}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
-nav button{flex:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-weight:600;font-size:13.5px;white-space:nowrap}
+nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:none;padding-left:12px!important;padding-right:12px!important;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-weight:600;font-size:13.5px;white-space:nowrap}
 nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 section[hidden]{display:none}
 .sec-h{font-size:22px;margin:22px 0 4px}.sub{color:var(--mute);font-size:14.5px;margin:0 0 12px}
@@ -57,6 +58,8 @@ section[hidden]{display:none}
 <nav><div class="wrap" role="tablist">
   <button role="tab" data-tab="order" aria-selected="true">Order</button>
   <button role="tab" data-tab="why" aria-selected="false">Why it's special</button>
+  <button role="tab" data-tab="people" aria-selected="false">People</button>
+  <button role="tab" data-tab="hood" aria-selected="false">Fort Greene</button>
   <button role="tab" data-tab="decode" aria-selected="false">Decoder</button>
   <button role="tab" data-tab="know" aria-selected="false">Visit</button>
 </div></nav>
@@ -187,6 +190,155 @@ section[hidden]{display:none}
 </section>
 
 <style>
+.who{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.mono{width:44px;height:44px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center;font-family:var(--disp);font-weight:700;font-size:16px}
+.role{font-size:13px;color:var(--mute);margin:0 0 6px!important}
+.walk{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14.5px;margin:0}
+.walk dt{font-family:var(--disp);font-weight:700}.walk dd{margin:0;color:var(--mute)}
+</style>
+<section id="people" hidden>
+  <h2 class="sec-h">Who is behind the table</h2>
+  <p class="sub">The people who built the place, and what else they run. Each card links to a published photo so you can spot them in the room.</p>
+  <div class="card"><div class="who"><div class="mono">TB</div><div>
+    <h3>Tomer Blechman</h3><p class="role">Chef and owner</p>
+    <p>Grew up in Ra'anana, Israel. Came to Brooklyn in 2006 as an acupuncturist and became a cook instead. He trained in Danny Meyer's restaurants, Gramercy Tavern and Maialino, and still follows that school of hospitality.</p>
+    <p><b>Also runs:</b> Miss Ada (2017), Nili in Carroll Gardens (2020), and the bakery Thea (2024).</p>
+    <p><b>Off duty:</b> time with family, Red Hook, and being by the water. His favourite bite is the last piece of pita with the juices at the bottom of the plate. His pet peeve is entitlement.</p>
+    <p><b>This year:</b> he cooked at the Charleston Wine + Food festival.</p>
+    <p><a href="https://www.jta.org/2024/09/06/ny/an-israeli-restaurant-empire-grows-in-brooklyn">See his photo in the JTA profile</a> (he is on the right).</p>
+  </div></div></div>
+  <div class="card"><div class="who"><div class="mono">GE</div><div>
+    <h3>Gerardo Estevez</h3><p class="role">Co-owner</p>
+    <p>From Mexico City. He was a culinary student working the line at Miss Ada when he met Blechman, and became his business partner. He designed the mezcal-heavy cocktail list, which explains the Aztec names.</p>
+    <p><b>Also co-owns:</b> Thea, the bakery.</p>
+    <p><a href="https://www.jta.org/2024/09/06/ny/an-israeli-restaurant-empire-grows-in-brooklyn">Same photo</a> (he is on the left).</p>
+  </div></div></div>
+  <div class="card"><div class="who"><div class="mono">CK</div><div>
+    <h3>Christina Kavalis</h3><p class="role">Pastry chef, Thea</p>
+    <p>She came from Sullivan Street Bakery and Milk Bar. Every loaf on the table is hers, baked that day and carried over from the bakery. Thea's own menu mixes Greek, Israeli and Mexico City flavors, such as an amba and olive sourdough.</p>
+    <p><a href="https://www.jta.org/2024/09/06/ny/an-israeli-restaurant-empire-grows-in-brooklyn">Same photo</a> (she is in the middle).</p>
+  </div></div></div>
+  <div class="card"><div class="who"><div class="mono">MD</div><div>
+    <h3>Maggie Dahill</h3><p class="role">Beverage director, as of 2024</p>
+    <p>She started as a server at Miss Ada during the pandemic and rose to run the drinks. She wrote the wine list that reads like a book, and built the cocktails with Blechman and the consultant Leanne Favre. Many of the staff came up the same way, from entry-level jobs at the sister restaurants.</p>
+  </div></div></div>
+  <div class="card">
+    <h3>How we got this table</h3>
+    <p>Vikas came in for dessert a while back and got talking with Devin at the bar. Devin suggested writing to Katie and Danny on the team for a full dinner. That email is why six of us have a 7:30 table at a place that books out a month ahead. If Devin is working, say thank you.</p>
+  </div>
+  <div class="card">
+    <h3>Their corner of Brooklyn</h3>
+    <p>Three of the four businesses sit within about two blocks of each other.</p>
+    <dl class="walk">
+      <dt>Theodora</dt><dd>7 Greene Ave. Where we are.</dd>
+      <dt>Thea</dt><dd>17 Greene Ave, a few doors down. The bakery. Bourekas, babka, and the sourdough to take home.</dd>
+      <dt>Miss Ada</dt><dd>On DeKalb Ave, a few blocks north. The first restaurant: pita, dips and a back garden. Its name is a pun on <i>misada</i>, Hebrew for restaurant.</dd>
+      <dt>Nili</dt><dd>Carroll Gardens. A small café in the building where Blechman used to live.</dd>
+    </dl>
+    <p style="margin-top:10px">The room itself was designed by Home Studios of Brooklyn, with Italian ladderback chairs, Belgian tile and German pendant lamps from the 1970s.</p>
+  </div>
+</section>
+
+<style>
+.cmp{margin:0 0 12px}.cmp:last-child{margin:0}
+.cmp .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:3px}
+.cmp .lab b{font-family:var(--disp)}.cmp .lab span{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp .b{height:9px;border-radius:5px;margin-bottom:3px}
+.cmp .b.then{background:var(--line)}.cmp .b.now{background:var(--accent)}
+.key{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.key i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.big{font-family:var(--disp);font-weight:700;font-size:30px;line-height:1.1;color:var(--accent);display:block}
+.vote{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.vote i{display:block}.vote .a{background:var(--accent)}.vote .c{background:var(--sea)}.vote .s{background:var(--mute)}
+</style>
+<section id="hood" hidden>
+  <h2 class="sec-h">Fort Greene, in one sitting</h2>
+  <p class="sub">For those of us who rarely cross into Brooklyn: what this neighborhood is, how it got here, and what the numbers say.</p>
+  <div class="card">
+    <h3>Where you are</h3>
+    <p>Fort Greene sits on the hill just east of Downtown Brooklyn. It is a neighborhood of 1860s brownstones with a ring of new towers on its western edge. The park is five minutes north of the restaurant, the Brooklyn Academy of Music five minutes west, and the Barclays Center ten minutes south.</p>
+    <p>It is named for a Revolutionary War general. For over a century it was a center of Black Brooklyn. Today it is one of the richer parts of the borough.</p>
+  </div>
+  <div class="card">
+    <h3>250 years on one hill</h3>
+    <ul class="tl">
+      <li><span>1776</span><div>General Nathanael Greene builds Fort Putnam on the hill. That August the British, with over 30,000 soldiers, hand the Continental Army its worst defeat of the war in the Battle of Brooklyn. Washington's men escape across the East River under fog.</div></li>
+      <li><span>1776–83</span><div>The British hold prisoners on 16 rotting ships in Wallabout Bay, at the foot of the hill. About 11,500 die there, more than twice the number killed in all the war's battles. Any prisoner could go free by joining the British. Few did.</div></li>
+      <li><span>1812</span><div>The fort is rebuilt for a new war with Britain and renamed Fort Greene.</div></li>
+      <li><span>1840s</span><div>Walt Whitman, editor of the Brooklyn Daily Eagle, campaigns to turn the old fort into a park for working people. It becomes Brooklyn's first park. Olmsted and Vaux, who designed Central Park, redesign it in 1867.</div></li>
+      <li><span>1847</span><div>Colored School No. 1 opens. By the 1870s more than half of Brooklyn's Black population lives in Fort Greene, and its churches are centers of the abolitionist movement.</div></li>
+      <li><span>1861</span><div>The Brooklyn Academy of Music is founded. It is the oldest performing arts center in the country.</div></li>
+      <li><span>1908</span><div>The Prison Ship Martyrs' Monument goes up over the crypt: a 149-foot column, then the tallest Doric column in the world. Its architect, Stanford White, was murdered before it was finished.</div></li>
+      <li><span>1929</span><div>The Williamsburgh Savings Bank Tower opens with a four-sided clock. It stays Brooklyn's tallest building for 80 years.</div></li>
+      <li><span>1940</span><div>Richard Wright publishes <i>Native Son</i>, much of it written here. A bench in the park is dedicated to him.</div></li>
+      <li><span>1986</span><div>Spike Lee, who grew up here, sets his first feature in the neighborhood and bases his company, 40 Acres and a Mule, on South Elliott Place.</div></li>
+      <li><span>2012</span><div>The Barclays Center opens on the southern edge.</div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Connections worth knowing</h3>
+    <ul>
+      <li><b>Jhumpa Lahiri</b>, author of <i>Interpreter of Maladies</i>, lived in Fort Greene. So did the playwright David Henry Hwang and the poet Marianne Moore.</li>
+      <li><b>The prison ship dead</b> came from all thirteen colonies and at least thirteen nationalities.</li>
+      <li><b>The potato chip.</b> In 1894 Hiram Thomas, a Black restaurateur whose Saratoga restaurant is credited with first selling potato chips, bought a house on Fort Greene Place. White neighbors sued to stop the sale.</li>
+      <li><b>The chocolate flood.</b> In 1919 a fire at the Rockwood chocolate factory sent melted chocolate down Flushing Avenue. Over a thousand children came to scoop it up.</li>
+      <li><b>The link to dinner.</b> The amba on the lamb is an Indian mango pickle that reached Israel by way of Baghdad.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>By the numbers: 2000 against 2024</h3>
+    <p class="key"><span><i style="background:var(--line)"></i>2000</span><span><i style="background:var(--accent)"></i>2024</span></p>
+    <div class="cmp"><div class="lab"><b>Median household income</b><span>$80,230 → $143,880</span></div><div class="b then" style="width:56%"></div><div class="b now" style="width:100%"></div></div>
+    <div class="cmp"><div class="lab"><b>Median rent</b><span>$1,290 → $2,940</span></div><div class="b then" style="width:44%"></div><div class="b now" style="width:100%"></div></div>
+    <div class="cmp"><div class="lab"><b>Median condo price</b><span>$416,510 → $1,439,590</span></div><div class="b then" style="width:29%"></div><div class="b now" style="width:100%"></div></div>
+    <div class="cmp"><div class="lab"><b>Poverty rate</b><span>24.5% → 14.7%</span></div><div class="b then" style="width:100%"></div><div class="b now" style="width:60%"></div></div>
+    <div class="cmp"><div class="lab"><b>Black share of residents</b><span>41.8% → 15.6%</span></div><div class="b then" style="width:100%"></div><div class="b now" style="width:37%"></div></div>
+    <div class="cmp"><div class="lab"><b>White share</b><span>31.1% → 49.2%</span></div><div class="b then" style="width:63%"></div><div class="b now" style="width:100%"></div></div>
+    <div class="cmp"><div class="lab"><b>Asian share</b><span>4.2% → 12.4%</span></div><div class="b then" style="width:34%"></div><div class="b now" style="width:100%"></div></div>
+    <p style="margin-top:10px;font-size:14px;color:var(--mute)">NYU Furman Center figures for Community District 2, which covers Fort Greene and Brooklyn Heights. Dollar amounts are adjusted for inflation to 2025 dollars.</p>
+  </div>
+  <div class="card">
+    <h3>More for the numerate</h3>
+    <ul>
+      <li>Household income here is 71% above the city median of $83,970.</li>
+      <li>A one-family house sold for a median $1.1 million in 2000 and $4.75 million in 2025, in constant dollars.</li>
+      <li>From 2010 to 2025 the district added 24,966 apartments. 76% were market rate and 24% income-restricted.</li>
+      <li>Public housing is still 10.2% of the rental stock. The Whitman and Ingersoll Houses sit on the north side of the park.</li>
+      <li>Serious crimes per 1,000 residents: 24.6 in 2006, 18.5 in 2025.</li>
+      <li>87% of residents commute without a car.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>How it votes</h3>
+    <p>In the November 2025 mayoral election, one tally of Fort Greene's precincts gave:</p>
+    <div class="vote" role="img" aria-label="Mamdani 78 percent, Cuomo 19 percent, Sliwa 2 percent"><i class="a" style="width:78%"></i><i class="c" style="width:19%"></i><i class="s" style="width:3%"></i></div>
+    <p style="font-size:14px;color:var(--mute)">Mamdani 78% · Cuomo 19% · Sliwa 2%</p>
+    <p>Brooklyn as a whole went 57% for Mamdani, while Cuomo carried much of South Brooklyn. Citywide, Mamdani took 51% in districts where the median household earns over $125,000.</p>
+    <p>So this is a place that is both high-income and far to the left of the city. Supporters and critics explain that pairing differently, which makes it a good question for the table.</p>
+  </div>
+  <div class="card">
+    <h3>A 22-year public-private deal, ten minutes away</h3>
+    <p>The Atlantic Yards project, now called Pacific Park, wraps around the Barclays Center.</p>
+    <ul>
+      <li><b>2003:</b> the state backs a plan for an arena and 6,430 apartments, 2,250 of them below market rate. It takes land by eminent domain after calling the railyard blight.</li>
+      <li><b>2012:</b> the arena opens.</li>
+      <li><b>2025:</b> about half the apartments exist. A deadline for the last 876 affordable units passes with none started. The agreed fine was $2,000 a month per missing unit, about $1.75 million a month.</li>
+      <li><b>After:</b> the state waives the monthly fines and accepts $12 million from a new development team. That team is asking for 1.6 million more square feet and at least $700 million for a platform over the railyard.</li>
+    </ul>
+    <p>Backers point to the arena, the jobs and the thousands of apartments that did get built. Critics point to the missed promises and waived penalties.</p>
+  </div>
+  <div class="card">
+    <h3>If you come early</h3>
+    <ul>
+      <li><b>Fort Greene Park,</b> five minutes north. Climb the hill to the monument. The crypt beneath it holds the prison ship dead.</li>
+      <li><b>Greenlight Bookstore,</b> on Fulton St, a short walk.</li>
+      <li><b>Thea,</b> at 17 Greene Ave, for a loaf to take home. Check its hours first.</li>
+      <li><b>South Oxford Street,</b> between Lafayette and DeKalb. One historian calls it the best brownstone block in the five boroughs.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
 .term{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
 .term button{width:100%;text-align:left;background:none;border:0;padding:11px 14px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .term b{font-family:var(--disp);font-size:16.5px}.term span{font-size:13px;color:var(--mute)}
@@ -227,6 +379,7 @@ section[hidden]{display:none}
   <div class="card"><h3>Getting there</h3><ul>
     <li>The restaurant sits directly above the Lafayette Av station on the C train.</li>
     <li>The G stops next door at Fulton St. Atlantic Av–Barclays Ctr (2, 3, 4, 5, B, D, N, Q, R) is about a ten-minute walk.</li>
+    <li>From the Upper East Side: the Q from 72 St, 86 St or 96 St to DeKalb Av, then about a ten-minute walk. Or the 4 or 5 to Atlantic Av–Barclays Ctr.</li>
     <li>From New Jersey: PATH to World Trade Center, then the C from Chambers St toward Brooklyn. Check the night's service before you leave.</li>
     <li>Early? Greenlight Bookstore is a short walk away on Fulton St.</li>
   </ul></div>
@@ -237,7 +390,7 @@ section[hidden]{display:none}
     <li>Fish décor is everywhere: on the menu, on the matchboxes by the door.</li>
   </ul></div>
   <div class="card src"><h3 style="color:var(--ink)">Sources</h3>
-    <p><a href="https://www.theodoranyc.com/menu2">Theodora's dinner and drinks menus</a> , <a href="https://guide.michelin.com/us/en/new-york-state/brooklyn/restaurant/theodora">Michelin Guide</a>, <a href="https://www.theinfatuation.com/new-york/reviews/theodora">The Infatuation</a>, <a href="https://www.timeout.com/newyork/news/have-a-whole-different-experience-of-how-to-eat-a-fish-at-this-new-brooklyn-restaurant-022624">Time Out</a>, <a href="https://www.bkmag.com/?p=78066">Brooklyn Magazine</a>, <a href="https://blog.resy.com/2024/08/how-to-get-into-theodora/">Resy</a>, <a href="https://vinepair.com/articles/2024-next-wave-theodora/">VinePair</a>, <a href="https://www.jta.org/2024/09/06/ny/an-israeli-restaurant-empire-grows-in-brooklyn">JTA</a>, <a href="https://secretnyc.co/theodora-nyc">Secret NYC</a>, <a href="https://eatingwithziggy.com/2025/12/26/theodora-a-hanukkah-miracle-in-fort-greene/">Eating With Ziggy</a>, <a href="https://thetastebud.substack.com/p/theodora">The Taste Bud</a>, and diner reviews on Tripadvisor, Yelp and Corner.</p>
+    <p><a href="https://www.theodoranyc.com/menu2">Theodora's dinner and drinks menus</a> , <a href="https://guide.michelin.com/us/en/new-york-state/brooklyn/restaurant/theodora">Michelin Guide</a>, <a href="https://www.theinfatuation.com/new-york/reviews/theodora">The Infatuation</a>, <a href="https://www.timeout.com/newyork/news/have-a-whole-different-experience-of-how-to-eat-a-fish-at-this-new-brooklyn-restaurant-022624">Time Out</a>, <a href="https://www.bkmag.com/?p=78066">Brooklyn Magazine</a>, <a href="https://blog.resy.com/2024/08/how-to-get-into-theodora/">Resy</a>, <a href="https://vinepair.com/articles/2024-next-wave-theodora/">VinePair</a>, <a href="https://www.jta.org/2024/09/06/ny/an-israeli-restaurant-empire-grows-in-brooklyn">JTA</a>, <a href="https://secretnyc.co/theodora-nyc">Secret NYC</a>, <a href="https://eatingwithziggy.com/2025/12/26/theodora-a-hanukkah-miracle-in-fort-greene/">Eating With Ziggy</a>, <a href="https://thetastebud.substack.com/p/theodora">The Taste Bud</a>, and diner reviews on Tripadvisor, Yelp and Corner. People: <a href="https://busboy.co/interviews/theodora">Busboy</a>, <a href="https://www.bkreader.com/lifestyle-culture/newest-restaurant-from-miss-ada-owner-opens-in-fort-greene-8323555">BK Reader</a>. Fort Greene: <a href="https://www.furmancenter.org/neighborhoods/fort-greene-brooklyn-heights/">NYU Furman Center</a>, <a href="https://www.nycgovparks.org/parks/fort-greene-park/history">NYC Parks</a>, <a href="https://www.timeout.com/newyork/news/six-hidden-secrets-of-fort-greene-brooklyn-101723">Time Out</a>, <a href="https://untappedcities.com/2022/03/18/secrets-fort-greene-brooklyn/">Untapped Cities</a>, <a href="https://brooklynbridgeparents.com/how-your-brooklyn-neighborhood-voted-on-election-day-mamdanis-vision-for-brooklyn-families/">Brooklyn Bridge Parents</a>, <a href="https://www.cityandstateny.com/politics/2025/11/5-takeaways-2025-nyc-election-turnout/409413/">City &amp; State</a>, <a href="https://citylimits.org/in-atlantic-yards-reboot-new-developers-seek-more-subsidies-2382-more-apartments-but-only-366-more-affordable-ones/">City Limits</a>, <a href="https://gothamist.com/news/ny-lets-brooklyns-atlantic-yards-owner-skirt-huge-penalties-for-affordable-housing-failure">Gothamist</a>.</p>
     <p>The starting order and flavor bars are suggestions made for this guide. Word origins, the myths behind the cocktail names and the amba story are general background, not from the restaurant. Prices are from the posted menu.</p>
   </div>
 </section>
@@ -437,7 +590,7 @@ document.getElementById("filters").addEventListener("click",e=>{
 document.querySelector("nav").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x===b);
-  for(const s of ["order","why","decode","know"])document.getElementById(s).hidden=s!==b.dataset.tab;
+  for(const s of ["order","why","people","hood","decode","know"])document.getElementById(s).hidden=s!==b.dataset.tab;
   window.scrollTo({top:document.querySelector("nav").offsetTop});
 });
 document.getElementById("reset").onclick=()=>{q=pick();save();render()};
