@@ -51,15 +51,16 @@ h1{font-size:38px;font-weight:700;margin:2px 0 6px}
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
-nav button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-weight:600;font-size:13.5px;white-space:nowrap}
+nav button{flex:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-weight:600;font-size:13.5px;white-space:nowrap}
 nav button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
 section[hidden]{display:none}
 .sec-h{font-size:22px;margin:22px 0 4px}.sub{color:var(--mute);font-size:14.5px;margin:0 0 12px}
 </style>
 <nav><div class="wrap" role="tablist">
   <button role="tab" data-tab="order" aria-selected="true">Order</button>
+  <button role="tab" data-tab="journey" aria-selected="false">Journey</button>
   <button role="tab" data-tab="story" aria-selected="false">Story</button>
-  <button role="tab" data-tab="know" aria-selected="false">Know first</button>
+  <button role="tab" data-tab="know" aria-selected="false">Visit</button>
   <button role="tab" data-tab="chef" aria-selected="false">For Aarthi</button>
 </div></nav>
 
@@ -98,6 +99,44 @@ section[hidden]{display:none}
   </div>
   <div id="menu"></div>
   <p class="hint">To drink: the house lassi and the "adult soda fizzies" (Orange Cream, Kola, Lime Cordial). Any cocktail can be made without alcohol.</p>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="land" d="M520,286L521,291L522,293L522,295L521,296L519,294L519,295L519,298L519,299L518,300L518,304L516,308L514,314L512,322L510,327L508,332L505,333L502,334L499,333L496,332L495,330L495,326L493,323L493,320L494,317L496,317L496,315L498,312L498,310L497,308L496,305L496,302L497,299L498,297L500,297L502,296L503,295L505,295L508,293L511,290L512,288L511,287L513,287L515,284L515,282L517,280L518,282L519,284ZM808,368L805,367L802,368L800,368L797,370L796,370L794,371L792,372L789,372L786,372L782,370L780,369L780,366L782,366L783,365L783,364L783,361L783,358L781,354L780,352L780,350L779,347L778,346L777,344L776,341L774,338L773,336L775,338L774,334L776,336L777,337L777,335L775,332L775,331L774,330L774,327L775,326L775,324L775,322L777,319L777,322L779,319L782,318L784,316L787,315L789,314L790,315L793,313L795,313L796,312L797,312L799,312L803,311L806,309L807,307L808,306L808,368ZM803,273L801,273L796,270L800,269L802,271L803,272ZM792,264L793,265L796,265L797,267L792,268L789,268L787,268L788,266L791,266ZM808,267L805,268L800,267L800,266L803,265L805,266L808,266L808,267ZM754,259L762,260L763,258L770,260L772,262L778,263L783,265L778,267L774,265L770,266L766,265L762,264L758,263L755,263L753,263L746,261L745,260L741,259L744,256L749,256L752,257L754,258ZM808,230L804,230L801,231L800,234L804,238L806,236L808,235L808,239L808,239L806,240L808,242L808,251L808,251L807,251L806,250L806,249L804,246L804,243L801,244L802,248L802,254L799,255L797,254L799,250L798,246L796,246L795,243L797,241L797,237L799,231L800,230L804,227L807,228L808,228L808,230ZM743,255L739,255L735,252L730,249L729,246L726,243L724,240L721,235L717,231L716,228L714,225L711,222L709,219L706,217L702,212L701,210L704,210L710,211L713,215L717,218L719,219L723,224L727,224L730,226L732,230L735,232L734,235L736,236L737,236L738,239L740,241L742,242L744,244L743,249ZM791,225L796,228L791,229L790,232L790,235L786,238L786,242L785,248L784,247L779,248L778,246L775,246L773,244L768,246L767,244L764,244L761,244L760,238L758,237L756,234L756,230L756,227L759,224L762,225L765,225L765,221L767,220L772,220L775,216L777,214L778,212L782,210L785,207L787,204L789,204L791,206L791,208L793,209L797,210L796,212L794,212L794,214L792,215L789,219L792,223ZM808,204L808,203L808,203L808,204ZM645,207L641,208L639,205L639,199L641,193L643,195L645,198L647,202L647,206ZM76,192L73,192L72,192L73,191L73,189L76,188L76,189ZM794,195L789,199L791,196L794,193L796,190L798,187L799,190L796,192ZM808,190L808,188L808,187L808,190ZM808,186L808,184L808,184L808,185L808,186ZM806,180L805,183L803,181L801,178L805,178ZM808,168L807,168L806,171L807,175L808,175L808,177L808,177L805,177L803,177L803,175L804,174L803,173L802,174L800,172L800,170L800,167L801,168L802,162L803,158L805,158L805,158L808,159L808,159L808,168ZM58,159L57,160L54,160L51,160L51,159L52,158L55,158L57,158ZM12,161L11,161L9,161L7,159L7,158L9,158L10,158L12,158L15,159L15,160ZM30,153L33,153L34,152L37,152L39,154L40,153L41,155L43,155L43,156L45,156L47,158L45,159L43,158L42,158L40,158L39,159L38,159L37,158L36,159L34,162L33,161L33,160L31,159L29,159L26,159L24,160L22,159L23,157L26,158L29,158L31,157L29,156L29,154L26,153L27,152ZM761,157L758,159L755,158L755,155L756,153L761,152L763,152L764,153L762,155ZM0,140L1,141L1,141L3,142L7,142L8,143L11,145L14,147L15,147L18,148L17,149L20,149L23,151L23,152L20,152L17,153L15,152L9,153L12,150L10,149L7,149L6,148L5,146L3,146L0,145L0,140ZM10,137L9,137L8,135L6,134L7,131L8,131L10,135ZM805,141L803,144L801,141L800,138L803,134L806,131L808,132L807,134ZM9,126L4,126L4,125L6,125L9,125ZM12,126L11,128L11,128L11,126L9,124L9,124ZM458,89L456,91L456,92L456,92L452,94L450,93L449,92L451,91L451,91L452,90L455,91ZM415,89L417,91L420,90L423,91L423,91L425,91L425,92L419,92L419,92L414,91ZM382,79L381,82L381,83L380,86L377,84L375,84L370,82L370,79L375,80L379,79ZM357,67L359,70L359,75L357,75L355,76L354,75L354,70L353,68L355,68ZM358,63L357,66L355,66L354,63L355,61L358,60ZM65,46L68,46L72,46L70,48L69,48L63,46L62,45L64,44ZM73,36L71,36L66,34L62,33L63,32L69,33L73,35ZM95,29L93,33L95,31L98,32L97,34L100,35L102,34L106,35L105,38L108,37L108,39L109,42L108,45L106,46L103,45L104,41L103,41L98,44L96,44L99,42L95,41L91,42L83,42L82,40L85,39L83,38L86,35L91,29L93,27L97,25L98,26L98,27ZM293,23L286,25L280,25L283,21L281,16L287,13L290,11L293,11L297,14L295,17L296,19ZM371,10L368,13L364,11L364,9L369,8ZM305,0L304,2L308,1L312,1L311,5L308,8L312,8L316,14L318,14L321,19L322,20L327,21L326,24L324,25L326,27L322,29L317,29L310,30L308,29L306,31L302,31L299,32L297,31L303,27L306,26L300,26L299,24L303,23L301,21L302,18L308,18L308,16L305,14L301,13L300,12L301,10L300,9L298,11L297,7L295,5L297,1L298,0L305,0ZM516,67L518,70L520,70L522,71L518,71L518,74L517,76L515,77L516,79L517,82L521,83L523,85L529,85L535,84L536,83L535,80L536,76L532,75L533,72L531,72L532,68L535,69L539,68L536,66L535,64L532,65L531,67L530,65L530,64L531,62L530,61L525,59L524,56L521,55L521,54L525,54L525,51L529,50L532,51L533,47L532,45L528,45L525,44L520,46L516,46L515,49L511,49L507,54L510,57L510,60L514,65ZM808,75L804,76L806,75L806,73L808,71L808,75ZM808,70L807,68L803,70L799,72L796,75L792,75L790,77L792,80L796,80L796,82L799,83L803,81L807,82L808,82L808,85L808,85L804,85L803,88L799,90L797,92L801,95L802,98L805,102L808,105L808,108L805,109L806,111L808,112L808,115L808,115L808,116L807,119L805,119L802,124L798,129L795,134L789,137L784,141L779,141L777,143L775,142L773,144L767,146L763,146L762,151L760,151L759,148L759,146L754,145L752,146L747,149L744,153L743,156L746,160L749,165L753,168L756,171L757,178L757,185L753,188L749,191L746,194L741,198L739,195L740,192L737,190L734,189L732,187L730,183L727,181L723,181L724,178L720,178L720,183L718,189L717,192L717,195L719,195L721,199L722,202L724,205L726,205L729,207L729,207L732,210L734,213L734,215L733,217L734,218L734,221L735,222L737,225L737,227L734,227L730,224L726,221L725,219L723,216L722,213L721,211L721,208L720,206L719,205L718,203L716,200L714,198L713,201L713,199L713,196L714,192L714,189L715,186L714,184L714,180L712,177L711,173L710,168L709,164L706,166L701,169L699,169L697,168L698,163L697,159L694,155L695,153L692,153L689,149L688,147L688,145L687,143L686,141L682,141L682,142L681,145L679,144L679,145L678,144L676,144L676,145L673,145L668,146L668,149L666,151L660,154L656,159L653,161L649,164L649,166L647,167L643,168L641,168L640,171L641,177L641,180L639,184L639,191L637,191L636,194L637,195L633,196L632,199L630,200L626,196L625,191L623,187L622,185L619,181L618,176L618,174L614,168L612,160L611,155L611,150L611,147L605,149L602,148L597,144L599,142L597,141L593,137L590,136L589,133L585,130L578,131L572,131L566,132L558,130L554,130L550,129L548,124L546,123L543,124L539,126L534,125L530,122L526,121L523,117L520,111L518,112L516,111L514,112L512,112L513,114L512,115L514,118L515,121L517,122L518,124L521,125L521,127L520,128L521,130L522,131L523,132L523,133L523,130L524,128L525,128L526,129L526,131L526,133L526,135L527,135L527,136L530,135L534,135L536,136L539,133L542,130L544,128L545,126L546,127L546,128L545,129L546,132L547,135L550,136L553,137L555,138L557,140L558,141L559,142L559,143L558,145L557,146L555,148L554,150L552,150L551,151L551,153L551,156L551,156L549,156L546,158L546,160L545,160L543,160L541,161L541,163L539,164L537,164L534,165L532,165L530,166L529,168L529,170L525,171L518,173L515,176L513,176L512,176L509,178L507,178L504,179L503,179L502,180L501,180L500,181L498,181L497,182L494,181L493,179L493,177L492,176L492,173L490,171L491,171L491,169L491,168L491,167L491,165L489,164L489,162L487,161L485,157L484,154L481,151L479,151L477,147L476,144L476,142L474,137L472,136L470,135L469,133L469,132L468,130L467,129L465,126L463,122L461,120L459,120L459,118L459,116L460,115L460,114L459,116L458,119L457,121L456,121L454,120L453,118L450,113L449,113L451,117L453,121L456,127L458,130L459,132L463,136L462,137L462,140L467,143L467,144L469,148L468,149L468,153L470,158L471,159L474,160L476,165L477,168L479,170L485,174L487,176L489,179L490,180L492,181L493,182L493,184L491,185L493,186L494,187L495,189L496,190L498,190L502,189L507,189L510,187L512,187L514,186L516,186L517,186L519,186L521,185L523,184L524,184L525,185L524,187L524,189L523,191L522,195L520,200L518,205L514,211L511,215L506,221L502,224L496,228L493,231L488,236L487,238L486,239L484,240L483,242L481,242L480,245L479,247L478,249L477,251L475,256L475,258L478,259L478,260L477,263L477,264L477,266L478,268L480,272L481,273L482,275L482,279L482,283L482,289L483,291L482,294L480,296L478,299L474,300L470,302L465,307L464,307L461,310L459,311L459,314L461,317L461,319L462,321L462,320L462,324L461,326L462,327L462,328L460,330L457,331L452,333L450,335L451,337L452,337L451,339L450,342L450,345L449,347L446,349L445,350L444,352L442,354L440,357L436,361L433,363L430,365L426,366L424,367L423,368L421,367L419,368L414,367L412,368L410,367L406,369L403,370L400,371L398,371L397,370L395,370L394,368L394,369L393,367L393,365L392,362L393,362L393,359L390,355L388,352L388,352L385,346L382,343L381,340L380,336L379,334L378,327L378,323L377,320L375,319L373,315L371,311L370,308L367,304L367,301L367,299L367,295L368,292L369,290L370,286L371,285L373,282L375,280L375,277L375,275L374,273L372,271L372,269L372,268L373,266L372,262L371,260L369,257L369,256L369,255L368,252L364,248L360,244L358,241L355,236L355,235L356,234L357,231L358,228L357,227L359,223L359,220L358,217L356,216L355,215L354,214L354,213L350,214L348,214L347,215L344,215L341,212L340,210L337,207L334,207L331,207L327,207L324,208L318,211L316,212L312,213L309,212L307,212L304,211L301,211L297,212L294,213L290,215L289,215L288,215L284,213L280,210L277,207L274,205L273,205L270,203L268,201L268,199L267,196L265,194L264,192L263,192L262,191L261,189L261,188L259,188L257,186L256,186L255,185L255,184L254,183L253,182L253,179L253,178L251,175L250,173L251,172L253,170L254,167L254,165L255,163L255,160L255,156L254,154L255,152L254,150L252,148L252,146L252,144L254,143L255,141L255,140L256,137L258,135L260,134L261,132L261,129L262,127L265,126L267,121L270,120L273,119L276,117L278,116L282,112L281,107L282,104L283,102L285,99L289,97L292,96L295,91L296,89L299,89L302,91L305,90L310,91L311,91L315,89L319,88L322,87L326,86L333,85L339,85L341,85L345,84L349,84L351,84L354,84L358,83L361,83L361,85L364,84L364,84L362,86L362,88L364,89L363,93L361,95L361,97L363,97L364,99L366,99L371,101L372,100L376,101L381,103L383,106L386,107L392,109L396,111L398,110L400,108L399,105L401,103L403,101L406,101L412,101L413,103L414,103L416,104L420,104L421,106L426,106L430,107L434,108L436,109L439,107L440,106L444,106L447,106L448,108L449,107L452,108L455,108L457,107L458,106L458,106L459,104L460,101L460,100L461,100L462,96L464,94L464,93L464,90L465,89L463,87L465,85L462,86L459,85L456,87L450,88L447,85L442,85L442,87L439,87L435,85L431,85L428,81L425,79L427,76L425,74L429,70L435,70L437,67L445,68L449,65L454,64L461,64L468,67L473,68L478,68L481,68L486,66L487,64L486,61L484,60L481,59L480,58L475,55L470,53L467,51L470,50L473,47L471,45L477,44L476,43L473,44L470,44L467,45L463,45L460,47L460,49L462,50L466,50L465,52L461,52L456,55L453,54L454,52L450,51L451,50L454,49L453,48L447,47L447,45L443,46L442,48L438,51L439,52L437,53L435,52L434,57L432,59L431,62L432,64L432,66L436,67L435,68L430,68L429,69L425,71L424,70L424,69L422,69L420,68L415,69L418,72L416,72L413,72L411,70L411,71L411,73L413,75L412,76L414,78L416,79L416,81L412,80L414,82L411,83L413,86L410,86L407,85L405,81L404,79L403,77L401,75L401,73L400,73L400,72L398,71L397,69L398,66L398,65L397,64L397,64L396,63L394,62L390,61L388,59L384,58L381,55L382,55L380,53L380,52L377,51L376,53L375,51L375,50L375,50L376,50L373,49L369,50L370,52L369,54L370,56L374,58L376,61L381,64L384,64L385,65L384,66L387,67L390,68L394,71L394,71L393,73L391,71L387,70L386,73L389,74L388,76L387,77L384,80L383,80L383,79L384,77L384,76L383,74L382,72L380,71L379,70L376,69L375,67L372,67L368,65L365,63L362,60L361,56L359,56L356,55L354,55L351,57L350,57L346,59L338,58L332,60L332,62L332,64L328,67L323,68L323,69L320,72L319,75L320,77L318,79L317,81L314,82L311,85L306,85L303,85L300,87L298,88L297,88L295,87L294,84L290,84L289,85L286,84L284,85L285,81L285,79L283,79L282,77L282,74L284,73L284,71L285,69L285,67L284,66L284,64L284,62L282,60L288,57L293,58L298,58L303,58L306,58L312,58L314,56L315,48L311,44L308,42L302,40L302,37L307,36L314,37L312,33L316,35L325,31L327,28L330,27L333,27L335,26L339,20L344,18L348,18L348,17L352,17L352,18L355,16L354,14L354,12L352,10L352,6L353,5L354,4L358,3L359,2L362,1L362,3L361,4L361,6L364,6L363,8L361,7L359,10L360,12L360,14L364,15L364,16L368,15L370,14L375,16L376,17L379,16L385,14L390,13L394,13L395,14L399,14L400,13L405,11L404,8L404,5L406,2L410,1L413,4L416,4L417,1L417,0L808,0ZM387,0L386,4L384,8L379,7L376,10L372,11L370,7L367,2L366,0L387,0ZM0,27L0,27L3,26L6,22L4,15L1,13L7,11L12,9L14,6L14,3L11,0L71,0L71,0L74,4L73,7L78,9L82,11L88,12L91,13L92,17L95,17L97,19L97,23L94,25L91,26L85,28L80,31L73,32L65,31L59,31L54,31L51,34L46,36L40,41L36,45L39,44L45,39L54,35L60,35L63,37L60,40L61,44L62,47L67,49L74,48L78,44L78,47L81,48L76,51L67,53L63,55L59,58L56,58L55,54L62,51L56,51L51,51L52,53L48,55L44,56L40,57L37,60L37,61L37,63L38,65L40,65L39,63L40,64L40,65L37,66L36,66L33,67L31,67L28,67L25,68L31,68L32,68L27,69L24,69L24,69L23,70L24,70L23,73L20,76L20,75L19,75L18,74L19,76L20,77L20,78L18,80L16,83L16,83L17,80L15,79L15,75L14,77L15,80L12,79L15,80L15,84L16,84L17,86L17,90L15,93L10,94L8,96L6,97L4,98L3,99L0,101L0,27ZM0,195L0,195L2,194L4,194L4,194L6,194L8,195L9,196L11,197L13,197L16,195L17,194L17,193L18,190L20,188L23,188L23,187L26,187L29,185L31,184L33,182L34,182L35,184L35,185L35,186L32,186L34,188L33,190L32,193L33,196L35,195L36,193L35,191L34,188L39,186L39,185L40,183L42,186L44,186L47,188L47,190L51,190L55,189L57,191L60,192L63,190L63,189L68,189L72,189L69,190L70,192L74,193L77,194L77,198L79,198L81,199L84,200L86,203L86,205L88,205L90,207L91,208L96,209L97,208L100,208L104,209L106,209L108,210L113,214L113,215L115,215L116,217L118,224L120,225L120,228L117,231L118,232L126,233L126,237L129,234L134,236L140,238L142,241L142,243L146,242L154,244L160,243L166,247L171,251L174,252L178,253L179,254L180,259L181,261L179,268L177,271L172,276L169,281L166,284L165,284L164,287L164,295L163,301L163,303L162,305L161,310L157,316L156,320L153,321L152,324L148,324L141,325L139,327L134,328L129,332L126,336L125,338L126,341L125,345L124,347L122,349L117,356L114,359L111,361L109,365L107,367L105,370L100,372L97,371L95,371L91,370L89,370L86,368L86,370L91,373L91,376L91,376L29,376L29,376L30,374L33,368L34,362L33,356L35,352L34,347L36,343L37,335L38,327L40,318L39,311L39,305L34,303L34,301L26,297L19,293L16,291L14,287L15,286L12,281L8,274L4,266L2,264L1,261L0,260L0,244L0,244L1,243L0,241L0,241L0,229L0,229L2,228L5,226L4,225L6,225L5,223L6,221L8,221L10,219L11,217L10,216L11,213L10,210L11,209L10,205L8,203L7,202L6,200L7,199L6,198L6,197L4,196L2,196L1,198L0,198L0,195Z"/></defs></svg>
+<style>
+.map{display:block;width:100%;height:auto;background:var(--chip);border-radius:10px}
+.map .land{fill:var(--card);stroke:var(--line);stroke-width:1}
+.map .rt{fill:none;stroke:var(--mute);stroke-width:2.5;opacity:.45}
+.map .rt.act{stroke:var(--accent);stroke-width:5;opacity:1;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.4s ease-out}
+.map .leg{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:3 9;opacity:0;animation:fadein .6s 1.3s forwards}
+.map .dot{fill:var(--mute)}.map .dot.act{fill:var(--accent)}.map .ny{fill:var(--gold)}
+.map text{font:600 24px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--chip);stroke-width:6px}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes fadein{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.map .leg{opacity:1}}
+.cap{font-size:14.5px;margin:10px 0 0}.cap b{font-family:var(--disp)}
+.tally{display:flex;gap:8px;margin:12px 0}
+.tally div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--mute)}
+.tally b{display:block;font-family:var(--disp);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.stamp{border:2px dashed var(--line);background:transparent;border-radius:12px;padding:9px 6px;font-size:12.5px;line-height:1.25;color:var(--mute);min-height:58px}
+.stamp.got{border:2px solid var(--accent);color:var(--accent);font-weight:600;background:var(--card)}
+.stamp.got:nth-child(3n){transform:rotate(-2deg)}.stamp.got:nth-child(3n+1){transform:rotate(1.5deg)}
+.stamp.sel{box-shadow:0 0 0 3px var(--gold)}
+.stamp small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+.lock{border-left:4px solid var(--line)}.lock.open{border-left-color:var(--gold)}
+.lock .k{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.sharebtn{border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:999px;padding:11px 18px;font-weight:600;margin:4px 0 12px}
+.minimap{margin-top:8px}
+</style>
+<section id="journey" hidden>
+  <h2 class="sec-h">Your table's journey</h2>
+  <p class="sub">Every plate you order draws the route its dish travelled before it reached First Avenue. Tap a stamp to see its route.</p>
+  <div class="card"><div id="bigmap"></div><p class="cap" id="cap"></p></div>
+  <div class="tally" id="tally"></div>
+  <h3 style="font-size:18px;margin:16px 0 8px">Table passport</h3>
+  <div class="stamps" id="stamps"></div>
+  <h3 style="font-size:18px;margin:20px 0 8px">Hidden stories</h3>
+  <div id="locks"></div>
+  <button class="sharebtn" id="share">Share our route</button>
 </section>
 
 <style>
@@ -185,7 +224,7 @@ section[hidden]{display:none}
   </ul></div>
   <div class="card src"><h3 style="color:var(--ink)">Sources</h3>
     <p>Menu and rules: <a href="https://dravidanyc.com/">dravidanyc.com</a>. Reporting and reviews: <a href="https://blog.resy.com/2026/06/dravida-nyc/">Resy</a>, <a href="https://evgrieve.com/search/label/Dr%C4%81vida%20Indian%20Diaspora">EV Grieve</a>, <a href="https://www.amny.com/news/food-network-aarthi-sampath-dravida-east-village/">amNY</a>, <a href="https://secretnyc.co/food-network-chef-aarthi-sampath-interview-new-indian-restaurant-dravida/">Secret NYC</a>, <a href="https://homegrown.co.in/homegrown-explore/drvidas-chef-aarthi-sampath-on-making-food-shaped-by-memory-cultural-exchange">Homegrown</a>, <a href="https://www.theadventuristmagazine.com/city-guides/northeast/new-york/review-dravida-restaurant-chef-aarthi-sampath">The Adventurist</a>, <a href="https://www.desifoodfix.com/reviews/dravida-east-village-nyc-review">Desi Food Fix</a>, <a href="https://thebridgem.com/dravidnyc-7-must-order-dishes/">The Bridge</a>, <a href="https://www.tripadvisor.com/Restaurant_Review-g60763-d34507935-Reviews-Dravida-New_York_City_New_York.html">Tripadvisor</a>.</p>
-    <p>The menu was read from the restaurant's site on Dec 29, 2026 and may change. The starting order is a sample. The wider history of each dish (indenture dates, dish origins) is general background, not from the restaurant.</p>
+    <p>The menu was read from the restaurant's site on Dec 29, 2026 and may change. The starting order is a sample. The wider history of each dish, and every route and date on the Journey map, is general background that the chef would correct and approve. It is not from the restaurant.</p>
   </div>
 </section>
 
@@ -206,6 +245,7 @@ section[hidden]{display:none}
     <h3>What this could become for Drāvida</h3>
     <p>You decide what a guest should feel and do. I build around that. Some directions:</p>
     <ul>
+      <li>The Journey tab in this sample: each order draws its migration route, stamps a table passport and unlocks a hidden story. You would choose the routes, the wording and the rewards, such as a story in your own voice or a tea at Jam &amp; Jaggery.</li>
       <li>A QR code at the table or a link in the reservation email, so guests arrive knowing the stories.</li>
       <li>Your own words and photos for each dish, with prices and tonight's specials.</li>
       <li>Starting orders by party size and by diet, chosen by you.</li>
@@ -228,7 +268,7 @@ section[hidden]{display:none}
 <style>
 #tray{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);color:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
 #tray .wrap{display:flex;align-items:center;gap:10px}
-#count{flex:1;font-size:14px;line-height:1.3}#count b{font-family:var(--disp);font-size:18px;display:block}
+#count{flex:1;font-size:14px;line-height:1.3}#count b{font-family:var(--disp);font-size:16px;display:block;white-space:nowrap}
 #tray button{border:1px solid var(--bg);background:transparent;color:var(--bg);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:600}
 #list{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:20px 0 40px}
 #list[hidden]{display:none}#list li{padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}
@@ -326,6 +366,79 @@ const pick=()=>Object.fromEntries(items.map(i=>[i.id,i.p]));
 function load(d){q=pick();try{const s=(d&&d.q)||JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const i of items)if(Number.isInteger(s[i.id]))q[i.id]=s[i.id]}catch(e){}render()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(q))}catch(e){}}
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const NY=["New York",40.71,-74.0],KOL=["Kolkata",22.6,88.4],CHE=["Chennai",13.08,80.27],DEL=["Delhi",28.61,77.21],GOA=["Goa",15.5,73.83],MUM=["Mumbai",19.08,72.88],TN=["Tamil Nadu",11,78.5];
+const R={
+doubles:{f:KOL,t:["Port of Spain",10.65,-61.5],w:"1845–1917",st:"Trinidad",x:"Indentured workers from Bihar and Uttar Pradesh sailed from Calcutta to Trinidad's sugar estates. The first ship, the Fatel Razack, landed in 1845."},
+choka:{f:KOL,t:["Port of Spain",10.65,-61.5],w:"1845–1917",st:"Trinidad",x:"Bihari chokha crossed on the same ships as doubles' ancestors and became choka."},
+lamb:{f:KOL,t:["Georgetown",6.8,-58.15],w:"1838–1917",st:"Guyana",x:"The first indentured Indians reached British Guiana in 1838, seven years before Trinidad."},
+bunny:{f:CHE,t:["Durban",-29.86,31.02],w:"from 1860",st:"South Africa",x:"The Truro sailed from Madras in 1860 with the first indentured workers for Natal's cane fields."},
+bejo:{f:["Yangon",16.8,96.15],t:CHE,w:"1960s",st:"Myanmar",x:"Tamil families lived in Burma for generations under British rule. After the 1962 coup many were forced out, and they brought Burmese street food home."},
+pao:{f:["Lisbon",38.72,-9.14],t:GOA,w:"1510–1961",st:"Goa",x:"Portugal held Goa for 451 years and left bread, vinegar and pork sausage."},
+peri:{f:["Maputo",-25.97,32.57],t:GOA,w:"1500s on",st:"Mozambique",x:"Portuguese ships linked their colonies in Mozambique and Goa, and the chili travelled with them."},
+fish:{f:["Marseille",43.3,5.37],t:["Pondicherry",11.93,79.83],w:"1674–1954",st:"Pondicherry",x:"France held Pondicherry for almost three centuries. Bouillabaisse met coconut milk."},
+sidli:{f:["Java",-7.3,110],t:TN,w:"c. 800–1200",st:"Indonesia",x:"The food historian K. T. Achaya proposed that cooks of Indonesia's Hindu kings brought fermented, steamed cakes to South India. It is a theory, not settled fact."},
+momo:{f:["Lhasa",29.65,91.1],t:["Kathmandu",27.7,85.32],w:"centuries of trade",st:"Nepal",x:"Newar merchants who traded in Lhasa carried the dumpling back across the Himalaya."},
+ema:{t:["Thimphu",27.47,89.64],st:"Bhutan",x:"Bhutan's national dish stayed home until now. Here it meets a sweet potato."},
+kawap:{f:["Kashgar",39.47,75.99],t:DEL,w:"Silk Road",st:"Xinjiang",x:"Skewers and spice moved between Central Asia and North India along the caravan routes."},
+roti:{f:["Isfahan",32.65,51.67],t:DEL,w:"Mughal era",st:"Persia",x:"Leavened breads came to North India with Persian and Central Asian court kitchens."},
+pie:{f:DEL,t:["Karachi",24.86,67.0],w:"1947",st:"Pakistan",x:"Nihari was Old Delhi's morning stew. At Partition, families who left for Pakistan took it to Karachi and Lahore."},
+ctm:{f:["Punjab",31.6,74.9],t:["Glasgow",55.86,-4.25],w:"1970s",st:"United Kingdom",x:"Glasgow's Shish Mahal claims it invented the dish when a customer wanted sauce on his chicken tikka."},
+lobster:{f:["Guangdong",24.3,116.1],t:KOL,w:"from 1778",st:"Kolkata Chinatown",x:"Hakka Chinese settlers came to Calcutta from the late 1700s and cooked Chinese food for Indian tastes."},
+lav:{t:["Colombo",6.93,79.86],st:"Sri Lanka",x:"A Sri Lankan teatime sweet built on the string hopper, which Sri Lanka shares with South India across the Palk Strait."},
+bf:{f:["Black Forest",48.0,8.2],t:MUM,w:"20th century",st:"Germany",x:"A German cake that Indian bakeries adopted as the birthday cake."},
+ramen:{f:["Vevey",46.46,6.84],t:MUM,w:"1983",st:"Switzerland",x:"A Swiss food company launched Maggi noodles in India in 1983. They became the country's after-school snack."},
+pori:{t:TN,st:"Tamil Nadu",x:"Poriyal is home cooking from the Dravidian south, the region the restaurant is named for."}
+};
+R.vidli=R.sidli;R.vramen=R.ramen;
+const STOPS=[...new Set(Object.values(R).map(r=>r.st))];
+const LOCKS=[
+ {k:"The kala pani crossing",need:["Trinidad","Guyana","South Africa"],how:"Order a dish from Trinidad, Guyana and South Africa.",
+  t:"Kala pani means black water. Many Hindus believed that crossing the sea broke caste, so those who boarded the indenture ships left their old rank behind. Workers who crossed on the same ship called each other jahaji bhai and jahaji behen, ship brother and ship sister. That bond replaced the village they had lost, and their descendants still use the words."},
+ {k:"The Portuguese pepper route",need:["Goa","Mozambique"],how:"Order the choriz pão and the peri peri potato.",
+  t:"The chili is not Indian. Portuguese ships carried it from the Americas to Goa after 1498. Before that, Indian food took its heat from black pepper and long pepper. The long pepper is still on this menu, in the rub on the Uyghur kawap."}
+];
+let sel=null;
+const X=lo=>((lo+80)*4).toFixed(1),Y=la=>((58-la)*4).toFixed(1);
+function arc(a,b){const x1=+X(a[2]),y1=+Y(a[1]),x2=+X(b[2]),y2=+Y(b[1]),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1;let nx=-dy/L,ny=dx/L;if(ny>0){nx=-nx;ny=-ny}const k=Math.min(70,L*.22);return`M${x1} ${y1}Q${((x1+x2)/2+nx*k).toFixed(1)} ${((y1+y2)/2+ny*k).toFixed(1)} ${x2} ${y2}`}
+function label(pt,dy){const x=+X(pt[2]),end=x>640;return`<text x="${end?x-12:x+12}" y="${Math.max(26,Math.min(366,+Y(pt[1])+(+Y(pt[1])+dy>366?-14:dy)))}" text-anchor="${end?"end":"start"}">${pt[0]}</text>`}
+function mapSVG(ids,act){
+  let h=`<svg class="map" viewBox="0 0 808 376" role="img" aria-label="Map of the routes these dishes travelled"><use href="#land" class="land"/>`;
+  const seen={};
+  for(const id of ids){const r=R[id];if(!r||id===act||seen[r.st])continue;seen[r.st]=1;
+    if(r.f)h+=`<path class="rt" d="${arc(r.f,r.t)}"/>`;h+=`<circle class="dot" cx="${X(r.t[2])}" cy="${Y(r.t[1])}" r="6"/>`}
+  h+=`<circle class="ny" cx="${X(NY[2])}" cy="${Y(NY[1])}" r="8"/>`;
+  const r=R[act];
+  if(r){
+    if(r.f)h+=`<path class="rt act" pathLength="1" d="${arc(r.f,r.t)}"/><circle class="dot act" cx="${X(r.f[2])}" cy="${Y(r.f[1])}" r="7"/>`;
+    h+=`<path class="leg" d="${arc(r.t,NY)}"/><circle class="dot act" cx="${X(r.t[2])}" cy="${Y(r.t[1])}" r="9"/>`;
+    const up=!r.f||r.t[1]>=r.f[1];
+    if(r.f)h+=label(r.f,up?32:-14);h+=label(r.t,up?-14:32);
+  }
+  return h+`</svg>`;
+}
+const routeLine=r=>r.f?`${r.f[0]} → ${r.t[0]}${r.w?", "+r.w:""}`:r.t[0];
+function km(a,b){const q=Math.PI/180,d1=(b[1]-a[1])*q,d2=(b[2]-a[2])*q,h=Math.sin(d1/2)**2+Math.cos(a[1]*q)*Math.cos(b[1]*q)*Math.sin(d2/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+function journey(){
+  const ord=items.filter(i=>q[i.id]&&R[i.id]),got={};
+  for(const i of ord)got[R[i.id].st]=got[R[i.id].st]||i;
+  const stops=Object.keys(got);
+  if(!sel||!R[sel])sel=(["doubles","bunny","lamb"].find(id=>q[id])||(ord[0]&&ord[0].id)||"doubles");
+  const r=R[sel],dish=items.find(i=>i.id===sel);
+  document.getElementById("bigmap").innerHTML=mapSVG(ord.map(i=>i.id),sel);
+  document.getElementById("cap").innerHTML=`<b>${esc(dish.n)}</b> · ${esc(routeLine(r))}<br>${esc(r.x)}<br><span style="color:var(--mute)">Dotted line: the last leg to New York.</span>`;
+  let total=0;for(const st of stops){const x=R[got[st].id];total+=(x.f?km(x.f,x.t):0)+km(x.t,NY)}
+  total=Math.round(total/1000)*1000;
+  document.getElementById("tally").innerHTML=`<div><b>${stops.length} of ${STOPS.length}</b>stops on your table</div><div><b>${total.toLocaleString("en-US")} km</b>travelled, as the crow flies</div>`;
+  document.getElementById("stamps").innerHTML=STOPS.map(st=>{const i=got[st]||items.find(x=>R[x.id]&&R[x.id].st===st);
+    return`<button class="stamp${got[st]?" got":""}${R[sel].st===st?" sel":""}" data-sel="${i.id}">${esc(st)}<small>${got[st]?"stamped":esc(i.n)}</small></button>`}).join("");
+  document.getElementById("locks").innerHTML=LOCKS.map(l=>{const open=l.need.every(n=>got[n]);
+    return`<div class="card lock${open?" open":""}"><div class="k">${open?"Unlocked":"Locked"}</div><h3>${esc(l.k)}</h3><p>${esc(open?l.t:l.how)}</p></div>`}).join("");
+  return{stops,total};
+}
+document.getElementById("stamps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sel=b.dataset.sel;journey();document.getElementById("bigmap").scrollIntoView({block:"center",behavior:"smooth"})});
+document.getElementById("share").onclick=async e=>{const j=journey(),text=`Our table at Drāvida crossed ${j.stops.length} stops and ${j.total.toLocaleString("en-US")} km of food history: ${j.stops.join(", ")}.`,url="https://erraballi.ai/dravida/";
+  try{if(navigator.share){await navigator.share({text,url});return}await navigator.clipboard.writeText(text+" "+url);e.target.textContent="Copied"}catch(err){}};
 function render(){
   let h="",pending="";
   for(const x of D){
@@ -337,12 +450,13 @@ function render(){
     <button class="info" data-open="${x.id}" aria-expanded="${!!open[x.id]}"><span class="name">${esc(x.n)}</span>${x.o?`<span class="origin">${esc(x.o)}</span>`:""}<span class="desc">${esc(x.d)}</span>
     <span class="tags">${x.t.map(t=>`<span class="tag ${t}">${L[t]}</span>`).join("")}</span></button>
     <div class="qty"><button data-dec="${x.id}" aria-label="Remove one ${esc(x.n)}">−</button><span>${n}</span><button data-inc="${x.id}" aria-label="Add one ${esc(x.n)}">+</button></div></div>
-    ${open[x.id]?`<div class="more"><p><b>Story.</b> ${esc(x.s)}</p><p><b>Word is.</b> ${esc(x.b)}</p></div>`:""}</div>`;
+    ${open[x.id]?`<div class="more"><p><b>Story.</b> ${esc(x.s)}</p><p><b>Word is.</b> ${esc(x.b)}</p>${R[x.id]?`<p><b>Route.</b> ${esc(routeLine(R[x.id]))}</p><div class="minimap">${mapSVG([],x.id)}</div>`:""}</div>`:""}</div>`;
   }
   document.getElementById("menu").innerHTML=h;
   const total=items.reduce((a,i)=>a+(q[i.id]||0),0);
   const verdict=total<11?"Light for five. Add a large plate.":total<=16?"About right for five.":"A lot for five. Order in two rounds.";
-  document.getElementById("count").innerHTML=`<b>${total} plates</b>${verdict}`;
+  const j=journey();
+  document.getElementById("count").innerHTML=`<b>${total} plates · ${j.stops.length} stops</b>${verdict}`;
   document.getElementById("lines").innerHTML=items.filter(i=>q[i.id]).map(i=>`<li>${q[i.id]} × ${esc(i.n)}</li>`).join("")||"<li>Nothing chosen yet.</li>";
 }
 document.getElementById("menu").addEventListener("click",e=>{
@@ -360,7 +474,7 @@ document.getElementById("filters").addEventListener("click",e=>{
 document.querySelector("nav").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   for(const x of document.querySelectorAll("nav button"))x.setAttribute("aria-selected",x===b);
-  for(const s of ["order","story","know","chef"])document.getElementById(s).hidden=s!==b.dataset.tab;
+  for(const s of ["order","journey","story","know","chef"])document.getElementById(s).hidden=s!==b.dataset.tab;
   window.scrollTo({top:document.querySelector("nav").offsetTop});
 });
 document.getElementById("reset").onclick=()=>{q=pick();save();render()};
